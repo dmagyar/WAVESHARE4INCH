@@ -1,0 +1,310 @@
+# Binary sensor configuration
+
+binary_sensor:
+  # Front Doorbell
+  - platform: homeassistant
+    id: doorbell_sensor
+    entity_id: binary_sensor.front_door_camera_visitor
+    trigger_on_initial_state: false
+    on_state:
+      then:
+        - if:
+            condition:
+              lambda: "return id(doorbell_sensor).state == true;"
+            then:
+              - component.update: cam_bg
+              - script.execute: screen_light
+              - lvgl.page.show: camera_page
+
+  # Front Door Mailbox
+  - platform: homeassistant
+    id: mailbox_sensor
+    entity_id: binary_sensor.smart_door_mailbox
+    trigger_on_initial_state: false
+    on_state:
+      then:
+        - if:
+            condition:
+              lambda: "return id(mailbox_sensor).state == true;"
+            then:
+              - component.update: cam_bg
+              - script.execute: screen_light
+              - lvgl.page.show: camera_page
+
+  # Door Statuses
+  - platform: homeassistant
+    id: front_door_sensor
+    entity_id: binary_sensor.entrance_door_contact
+    trigger_on_initial_state: true
+    internal: true
+    on_state:
+      then:
+        - if:
+            condition:
+              lambda: "return id(front_door_sensor).state == true;"
+            then:
+              - lvgl.widget.show: front_door_status
+            else:
+              - lvgl.widget.hide: front_door_status
+
+  - platform: homeassistant
+    id: lock_door_sensor
+    entity_id: binary_sensor.smart_door_lock
+    trigger_on_initial_state: true
+    internal: true
+    on_state:
+      then:
+        - if:
+            condition:
+              lambda: "return id(lock_door_sensor).state == true;"
+            then:
+              - lvgl.widget.show: lock_door_status
+            else:
+              - lvgl.widget.hide: lock_door_status
+
+  # Light button statuses
+  - platform: homeassistant
+    id: stairs_light
+    entity_id: switch.stairs_light
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: grid_stairs_btn
+            state:
+              checked: !lambda "return x;"
+
+  - platform: homeassistant
+    id: corridor_light
+    entity_id: light.ha_panel_3_panel_switch
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: grid_corridor_btn
+            state:
+              checked: !lambda "return x;"
+
+  - platform: homeassistant
+    id: night_light
+    entity_id: light.presense_lights_corridor_rgbw
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: night_light_btn2
+            state:
+              checked: !lambda "return x;"
+        - lvgl.widget.update:
+            id: grid_night_btn
+            state:
+              checked: !lambda "return x;"
+
+  # Heating Master
+  - platform: homeassistant
+    id: heating_master_bool
+    entity_id: input_boolean.heating_master
+    trigger_on_initial_state: true
+    internal: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: boiler_heating_btn
+            state:
+              checked: !lambda "return x;"
+        - if:
+            condition:
+              lambda: "return x;"
+            then:
+              - lvgl.widget.show: heating_status
+            else:
+              - lvgl.widget.hide: heating_status
+
+  # Heating continuous toggle
+  - platform: homeassistant
+    id: heating_continuous_bool
+    entity_id: input_boolean.heating_continuous
+    trigger_on_initial_state: true
+    internal: true
+    on_state:
+      then:
+        - if:
+            condition:
+              lambda: "return x;"
+            then:
+              - lvgl.label.update:
+                  id: heating_mode
+                  text: "Continuous"
+              - lvgl.widget.update:
+                  id: heating_continuous_sw
+                  state:
+                    checked: true
+            else:
+              - lvgl.label.update:
+                  id: heating_mode
+                  text: "1 Cycle"
+              - lvgl.widget.update:
+                  id: heating_continuous_sw
+                  state:
+                    checked: false
+
+  # Areas
+  - platform: homeassistant
+    id: area_bedroom_bool
+    entity_id: input_boolean.area_bedroom
+    trigger_on_initial_state: true
+    internal: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: bedroom_heating_btn
+            state:
+              checked: !lambda return x;
+
+  - platform: homeassistant
+    id: area_living_bool
+    entity_id: input_boolean.area_living
+    trigger_on_initial_state: true
+    internal: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: living_room_heating_btn
+            state:
+              checked: !lambda return x;
+
+  - platform: homeassistant
+    id: area_office_bool
+    entity_id: input_boolean.area_office
+    trigger_on_initial_state: true
+    internal: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: office_heating_btn
+            state:
+              checked: !lambda return x;
+
+  - platform: homeassistant
+    id: area_kids_bool
+    entity_id: input_boolean.area_kids
+    trigger_on_initial_state: true
+    internal: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: kids_heating_btn
+            state:
+              checked: !lambda return x;
+
+  - platform: homeassistant
+    id: corridor_pir
+    entity_id: binary_sensor.corridor_pir_occupancy
+    trigger_on_initial_state: false
+    internal: true
+    on_state:
+      then:
+        - script.execute: screen_light
+
+  # Extra light buttons
+  - platform: homeassistant
+    id: outside_light
+    entity_id: light.ha_panel_2_panel_switch_1
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: light_outside_btn
+            state:
+              checked: !lambda "return x;"
+        - lvgl.widget.update:
+            id: grid_outside_btn
+            state:
+              checked: !lambda "return x;"
+
+  - platform: homeassistant
+    id: office_light
+    entity_id: switch.office_light
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: light_office_btn
+            state:
+              checked: !lambda "return x;"
+        - lvgl.widget.update:
+            id: grid_office_btn
+            state:
+              checked: !lambda "return x;"
+
+  - platform: homeassistant
+    id: kids_light
+    entity_id: switch.kids_switch_left
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: light_kids_btn
+            state:
+              checked: !lambda "return x;"
+        - lvgl.widget.update:
+            id: grid_kids_btn
+            state:
+              checked: !lambda "return x;"
+
+  - platform: homeassistant
+    id: bedroom_light
+    entity_id: light.bedroom_switch_l1
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: light_bedroom_btn
+            state:
+              checked: !lambda "return x;"
+        - lvgl.widget.update:
+            id: grid_bedroom_btn
+            state:
+              checked: !lambda "return x;"
+
+  - platform: homeassistant
+    id: living_room_light
+    entity_id: light.living_room_light_l1
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: light_living_room_btn
+            state:
+              checked: !lambda "return x;"
+        - lvgl.widget.update:
+            id: grid_living_btn
+            state:
+              checked: !lambda "return x;"
+
+  - platform: homeassistant
+    id: bathroom_light
+    entity_id: switch.bathroom_light
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: light_bathroom_btn
+            state:
+              checked: !lambda "return x;"
+        - lvgl.widget.update:
+            id: grid_bathroom_btn
+            state:
+              checked: !lambda "return x;"
+
+  # WLED Living Room State
+  - platform: homeassistant
+    id: wled_livingroom_state
+    entity_id: light.livingroom
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: wled_toggle_btn
+            state:
+              checked: !lambda "return x;"

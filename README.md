@@ -1,0 +1,218 @@
+# ESP32-S3 4" Weather Display Panel
+
+A custom weather and home automation display panel built with ESPHome and LVGL, designed to show real-time weather information, solar power production, battery status, and home energy consumption.
+
+## Hardware Requirements
+
+### Main Components
+- **ESP32-S3 DevKit** (ESP32-S3-DevKitC-1)
+  - Variant: ESP32-S3
+  - Flash: 16MB
+  - Framework: ESP-IDF
+
+- **4-inch Touch Display**
+  - Resolution: 480x480 pixels
+  - Interface: SPI
+  - Touchscreen: GT911 (I2C)
+
+### Display Connections
+The display uses SPI for the LCD and I2C for the touch controller. Refer to your specific display module's pinout for exact connections.
+
+## Features
+
+### Weather Display
+- **Current Conditions**
+  - Live temperature and humidity from outdoor sensor
+  - Weather condition text with dynamic font sizing
+  - Today's rain forecast (visual dots indicator)
+
+- **5-Day Forecast**
+  - Daily temperature forecasts
+  - Rain prediction indicators (visual dots, 2mm per dot)
+  - Day labels (automatically updated)
+
+### Power Monitoring
+- **Grid Power**: Import/Export monitoring with color-coded status
+- **Home Consumption**: Real-time power usage
+- **Solar Production**: Combined output from multiple sources (SolarEdge + Deye inverters)
+- **Battery Status**: 
+  - State of Charge (SoC) with dynamic icon
+  - Charge/discharge current with directional arrows
+  - Color-coded status indicators
+
+### Additional Features
+- **Hot Water Temperature**: Visual indicator with color-coded status
+- **Notification Area**: Three-line notification display (Hungarian language support)
+- **Touch Controls**: Boot screen dismissal
+- **Auto-dimming**: Time-based brightness control (80% daytime, 10% nighttime)
+
+## Software Requirements
+
+### ESPHome
+- ESPHome 2023.x or later
+- LVGL component
+- Home Assistant integration
+
+### Home Assistant
+- Buienradar weather integration
+- Template sensors for forecast data (included in `ha-templates.yaml`)
+- Required sensors:
+  - `sensor.th_buiten_62a9_temperature` (outdoor temperature)
+  - `sensor.th_buiten_62a9_humidity` (outdoor humidity)
+  - `sensor.house_active_power` (grid power)
+  - `sensor.deye15kmodbus_deye15k_load_totalpower` (home consumption)
+  - `sensor.deye15kmodbus_deye15k_battery_soc` (battery state of charge)
+  - `sensor.deye15kmodbus_deye15k_battery_current` (battery current)
+  - `sensor.solaredge_ac_power` (SolarEdge solar production)
+  - `sensor.deye15kmodbus_deye15k_pv1_power` (Deye PV1 power)
+  - `sensor.deye15kmodbus_deye15k_pv2_power` (Deye PV2 power)
+  - `water_heater.water_heater` (hot water temperature)
+  - `weather.buienradar` (weather forecast)
+
+## Installation
+
+### 1. Setup Secrets
+Create a `secrets.yaml` file in the root directory:
+
+```yaml
+wifi_ssid: "YourWiFiSSID"
+wifi_password: "YourWiFiPassword"
+api_key: "your-esphome-api-encryption-key"
+```
+
+### 2. Home Assistant Template Sensors
+Add the template sensors to your Home Assistant configuration:
+
+1. Copy `ha-templates.yaml` to your Home Assistant packages folder
+2. Ensure packages are enabled in `configuration.yaml`:
+   ```yaml
+   homeassistant:
+     packages: !include_dir_named packages
+   ```
+3. Restart Home Assistant
+
+The template file creates the following sensors:
+- `sensor.buirdr_rain_today` through `sensor.buirdr_rain_day_5`
+- `sensor.buirdr_temp_max_today` through `sensor.buirdr_temp_max_day_5`
+- `sensor.buirdr_temp_min_today` through `sensor.buirdr_temp_min_day_5`
+- `sensor.buirdr_weather_condition_text`
+
+### 3. Customize Configuration
+Edit the configuration files to match your setup:
+
+- **Network Settings**: `display/network.yaml`
+  - Update static IP address
+  - Configure WiFi credentials (uses secrets.yaml)
+
+- **Sensor Entity IDs**: `display/sensors.yaml`
+  - Update entity IDs to match your Home Assistant sensors
+
+- **Display Settings**: `display/base.yaml`
+  - Adjust brightness levels
+  - Configure dimming schedule
+
+### 4. Flash the ESP32
+```bash
+esphome run display.yaml
+```
+
+Or use the ESPHome Dashboard to upload the configuration.
+
+## Project Structure
+
+```
+.
+├── display/
+│   ├── base.yaml           # Core ESPHome configuration
+│   ├── lvgl_base.yaml      # LVGL display setup
+│   ├── network.yaml        # WiFi and API configuration
+│   ├── sensors.yaml        # Sensor definitions and logic
+│   ├── text_sensors.yaml   # Text sensor definitions
+│   ├── scripts.yaml        # Automation scripts
+│   ├── fonts.yaml          # Font definitions
+│   ├── pages/
+│   │   └── weather_page.yaml  # Main weather display page
+│   └── fonts/              # Font files (Roboto, Nunito)
+├── ha-templates.yaml       # Home Assistant template sensors
+├── secrets.yaml            # WiFi and API credentials (gitignored)
+└── README.md
+```
+
+## Configuration
+
+### Display Brightness
+The display automatically adjusts brightness based on time:
+- **8 AM - 10 PM**: 80% brightness (daytime)
+- **10 PM - 8 AM**: 10% brightness (nighttime)
+- Touch the screen to temporarily boost to 100%
+
+Edit times in `display/base.yaml`:
+```yaml
+display_dim_start_hour: "8"
+display_dim_end_hour: "22"
+```
+
+### Fonts
+The project includes:
+- **Roboto** (24px, 40px, 90px): Numbers and main text
+- **Nunito SemiBold** (24px): Notification text with Hungarian character support
+- **Material Design Icons**: Weather and status icons
+
+### Rain Indicators
+Rain forecast is displayed as dots:
+- Each dot = 2mm of rain
+- Maximum 5 dots (10mm+)
+- Blue dots indicate expected rain
+- Gray dots indicate no rain
+
+## Customization
+
+### Adding More Sensors
+1. Add sensor definitions in `display/sensors.yaml`
+2. Create UI elements in `display/pages/weather_page.yaml`
+3. Link sensors to UI with `on_value` triggers
+
+### Changing Colors
+Color codes are in hexadecimal format (0xRRGGBB):
+- Green (`0x00FF00`): Good/charging
+- Yellow (`0xFFFF00`): Warning/medium
+- Orange (`0xFFA500`): High
+- Red (`0xFF0000`): Critical/discharging
+- Blue (`0x6699FF`): Cool/rain/import
+
+### Language Support
+The notification area includes Hungarian character support. To add other languages:
+1. Update the glyph string in `display/fonts.yaml` for Nunito font
+2. Add required characters to the `glyphs:` parameter
+
+## Troubleshooting
+
+### Display Not Showing
+- Check SPI connections
+- Verify power supply (ESP32-S3 requires stable 5V)
+- Check ESPHome logs for initialization errors
+
+### Touch Not Working
+- Verify I2C connections for GT911
+- Check pull-up resistors on I2C lines
+
+### Sensors Showing "---"
+- Verify Home Assistant connection (API)
+- Check sensor entity IDs in `display/sensors.yaml`
+- Ensure sensors exist in Home Assistant
+
+### Boot Screen Not Hiding
+- Check Home Assistant API connection
+- Verify `on_client_connected` trigger in `network.yaml`
+
+## Credits
+
+- Built with [ESPHome](https://esphome.io/)
+- UI powered by [LVGL](https://lvgl.io/)
+- Weather data from [Buienradar](https://www.buienradar.nl/)
+- Icons from [Material Design Icons](https://materialdesignicons.com/)
+- Fonts: Roboto (Google), Nunito (Vernon Adams)
+
+## License
+
+This project is provided as-is for personal use and modification.

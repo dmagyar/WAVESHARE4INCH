@@ -1,0 +1,37 @@
+# Main display configuration file
+# This file includes all modular components to create the complete ESPHome configuration
+#
+# Directory structure:
+# display/
+# ├── display.yaml          <- This file (main entry point)
+# ├── base.yaml             <- substitutions, esphome, esp32, psram, logger
+# ├── network.yaml          <- wifi, api, ota, captive_portal, http_request
+# ├── hardware.yaml         <- i2c, spi, display, touchscreen, output, light, switch
+# ├── fonts.yaml            <- font definitions
+# ├── images.yaml           <- image definitions
+# ├── sensors.yaml          <- globals, number, sensor
+# ├── text_sensors.yaml     <- text_sensor
+# ├── binary_sensors.yaml   <- binary_sensor
+# ├── scripts.yaml          <- script, time, interval
+# ├── lvgl_base.yaml        <- lvgl theme, styles, top_layer, pages
+# └── pages/
+#     ├── weather_page.yaml
+#     ├── clock_page.yaml
+#     ├── lights_3x3_page.yaml
+#     ├── wled_page.yaml
+#     ├── heating_page.yaml
+#     ├── rgbw_light_page.yaml
+#     ├── buttons_page.yaml
+#     └── camera_page.yaml
+
+packages:
+  base: !include base.yaml
+  network: !include network.yaml
+  hardware: !include hardware.yaml
+  fonts: !include fonts.yaml
+  images: !include images.yaml
+  sensors: !include sensors.yaml
+  text_sensors: !include text_sensors.yaml
+  binary_sensors: !include binary_sensors.yaml
+  scripts: !include scripts.yaml
+  lvgl: !include lvgl_base.yaml

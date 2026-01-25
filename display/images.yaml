@@ -1,0 +1,40 @@
+# Image definitions
+
+online_image:
+  - id: cam_bg
+    url: !secret camera_snap_url
+    format: jpeg
+    type: RGB565
+    resize: 480x480
+    on_download_finished:
+      - lvgl.image.update:
+          id: cam_background
+          src: cam_bg
+      - component.update: my_display
+    on_error:
+      - logger.log:
+          level: ERROR
+          format: "Camera snapshot download failed"
+
+image:
+  - file: "images/back2.png"
+    id: back2
+    type: RGB565
+
+  - file: "images/back5.png"
+    id: back5
+    type: RGB565
+
+  - file: "images/back6.png"
+    id: back6
+    type: RGB565
+
+  - file: "images/back7.png"
+    id: back7
+    type: RGB565
+
+  - file: "images/ha_logo.png"
+    id: boot_logo
+    resize: 200x200
+    type: RGB565
+    transparency: alpha_channel

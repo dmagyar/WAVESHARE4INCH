@@ -1,0 +1,97 @@
+# Scripts, time, and interval configuration
+
+script:
+  - id: refresh_cam_bg
+    mode: restart
+    then:
+      - component.update: cam_bg
+      - while:
+          condition:
+            lambda: "return id(cam_page_active);"
+          then:
+            - delay: 5s
+            - component.update: cam_bg
+
+  - id: hold_to_restart
+    mode: restart
+    then:
+      - delay: 15s
+      - switch.turn_on: restart_switch
+
+  - id: screen_light
+    mode: restart
+    then:
+      - lvgl.resume:
+      - light.turn_on:
+          id: backlight
+          brightness: 100%
+          transition_length: 1s
+      - delay: 30s
+      - light.turn_on:
+          id: backlight
+          brightness: 50%
+          transition_length: 2s
+      - delay: 2min
+      - lvgl.page.show: weather_page
+      - lambda: |-
+          // Between 8am and 10pm: dim to 80%, otherwise dim to 10%
+          auto now = id(esphome_time).now();
+          int hour = now.hour;
+          int dim_start = ${display_dim_start_hour};
+          int dim_end = ${display_dim_end_hour};
+
+          if (hour >= dim_start && hour < dim_end) {
+            // Daytime: dim to 80% (ready to go back to 100% on touch)
+            auto call = id(backlight).turn_on();
+            call.set_brightness(0.80);
+            call.set_transition_length(5000);
+            call.perform();
+          } else {
+            // Nighttime: dim to 10%
+            auto call = id(backlight).turn_on();
+            call.set_brightness(0.10);
+            call.set_transition_length(5000);
+            call.perform();
+          }
+
+time:
+  - platform: homeassistant
+    id: esphome_time
+    on_time_sync:
+      then:
+        - lambda: |-
+            const char* days[] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
+            auto now = id(esphome_time).now();
+            int today = now.day_of_week - 1;
+            lv_label_set_text(id(forecast_day_1), days[(today + 1) % 7]);
+            lv_label_set_text(id(forecast_day_2), days[(today + 2) % 7]);
+            lv_label_set_text(id(forecast_day_3), days[(today + 3) % 7]);
+            lv_label_set_text(id(forecast_day_4), days[(today + 4) % 7]);
+            lv_label_set_text(id(forecast_day_5), days[(today + 5) % 7]);
+
+interval:
+  - interval: 5s
+    then:
+      - if:
+          condition:
+            lambda: |-
+              return lv_obj_get_screen(id(cam_background)) == lv_scr_act();
+          then:
+            - logger.log:
+                level: DEBUG
+                format: "[CAM] visible; requesting new frame ts=%u"
+                args: ["((uint32_t) id(uptime_internal).state)"]
+            - component.update: cam_bg
+
+  - interval: 5min
+    then:
+      - if:
+          condition:
+            lambda: |-
+              return lv_obj_get_screen(id(cam_background)) != lv_scr_act();
+          then:
+            - logger.log:
+                level: DEBUG
+                format: "[CAM] hidden; periodic refresh ts=%u"
+                args: ["((uint32_t) id(uptime_internal).state)"]
+            - component.update: cam_bg

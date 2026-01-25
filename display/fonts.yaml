@@ -1,0 +1,190 @@
+# Font definitions
+
+font:
+  - file: "gfonts://Roboto"
+    id: roboto24
+    size: 24
+    bpp: 4
+    extras:
+      - file: "fonts/materialdesignicons-webfont.ttf"
+        glyphs:
+          [
+            "\U000F004B",
+            "\U000F006E",
+            "\U000F012C",
+            $light_recessed,
+            "\U000F0748",
+            "\U000F1A1B",
+            "\U000F02DC",
+            "\U000F0A02",
+            "\U000F035F",
+            "\U000F0156",
+            "\U000F0C5F",
+            "\U000f0084",
+            "\U000f0091",
+            "\U000F050F",
+            $house_temp,
+            $pressure_icon,
+            $humidity_icon,
+            $windy,
+            $visibility_icon,
+            $flash_icon,
+            $battery_full,
+            $battery_medium,
+            $battery_low,
+            $water_heater_icon,
+            $solar_panel_icon,
+            $arrow_up,
+            $arrow_down,
+            $arrow_up_bold,
+            $arrow_down_bold,
+          ]
+
+  - file: "gfonts://Roboto"
+    id: caption
+    size: 12
+    bpp: 4
+    extras:
+      - file: "fonts/materialdesignicons-webfont.ttf"
+        glyphs: [$thermometer]
+
+  - file: "gfonts://Roboto"
+    id: weather_icons
+    size: 110
+    bpp: 4
+    extras:
+      - file: "fonts/materialdesignicons-webfont.ttf"
+        glyphs:
+          [
+            $cloudy,
+            $cloudyalert,
+            $cloudyarrowright,
+            $fog,
+            $hail,
+            $hazy,
+            $hurricane,
+            $lightning,
+            $lightningrainy,
+            $night,
+            $nightpartlycloudy,
+            $partlycloudy,
+            $partlylightning,
+            $partlyrainy,
+            $partlysnowy,
+            $partlysnowyrainy,
+            $pouring,
+            $rainy,
+            $snowy,
+            $snowyheavy,
+            $snowyrainy,
+            $sunny,
+            $sunnyalert,
+            $sunnyoff,
+            $sunset,
+            $sunsetdown,
+            $sunsetup,
+            $tornado,
+            $windy,
+            $windyvariant,
+            $happyface,
+          ]
+
+  - file: "fonts/materialdesignicons-webfont.ttf"
+    id: top_icons
+    glyphs: [$boiler_on, $door_open, $door_lock]
+
+  - file: "fonts/materialdesignicons-webfont.ttf"
+    id: light32
+    size: 32
+    bpp: 4
+    glyphs: ["\U000F0335", "\U000F0769", "\U000F08DD", "\U000F12BA"]
+
+  - file: "gfonts://Roboto"
+    id: roboto40
+    size: 40
+    bpp: 4
+    extras:
+      - file: "fonts/materialdesignicons-webfont.ttf"
+        glyphs:
+          [
+            $cloudy,
+            $partlycloudy,
+            $sunny,
+            $night,
+            $nightpartlycloudy,
+            $rainy,
+            $pouring,
+            $fog,
+            $lightning,
+            $lightningrainy,
+            $snowy,
+            $snowyheavy,
+            $partlysnowy,
+            $snowyrainy,
+            $partlyrainy,
+            $hail,
+            $windy,
+            $flash_icon,
+            $battery_full,
+            $battery_80,
+            $battery_60,
+            $battery_40,
+            $battery_20,
+            $battery_medium,
+            $battery_low,
+            $water_heater_icon,
+            $solar_panel_icon,
+            $house_temp,
+            $home_icon,
+            $grid_power_icon,
+          ]
+
+  - file: "gfonts://Roboto"
+    id: btn_icons_font
+    size: 70
+    bpp: 4
+    extras:
+      - file: "fonts/materialdesignicons-webfont.ttf"
+        glyphs:
+          [
+            $nightbulb,
+            $lightbulb,
+            $boiler_on,
+            $boiler_off,
+            $radiator,
+            $ceiling_light,
+            $house_temp,
+            $stairs,
+            $light_recessed,
+          ]
+
+  - file: "gfonts://Roboto"
+    id: btn_icons_font2
+    size: 50
+    bpp: 4
+    extras:
+      - file: "fonts/materialdesignicons-webfont.ttf"
+        glyphs:
+          [
+            $lightbulb,
+            $ceiling_light,
+            $nightbulb,
+            $house_temp,
+            $door_open,
+            $arm_alarm,
+            $disarm_alarm,
+            $stairs,
+            $light_recessed,
+            $sofa,
+          ]
+
+  - file: "gfonts://Roboto"
+    id: roboto90
+    size: 90
+    bpp: 4
+
+  - file: "fonts/Nunito-SemiBold.ttf"
+    id: nunito24
+    size: 24
+    bpp: 4
+    glyphs: " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~áàâäãåāăąÁÀÂÄÃÅĀĂĄéèêëēėęÉÈÊËĒĖĘíìîïīįİÍÌÎÏĪĮóòôöõøōőÓÒÔÖÕØŌŐúùûüűūůŲÚÙÛÜŰŪŮýÿỳỹỷỵÝŸỲỸỶỴçćčĆČÇñńňÑŃŇśšŚŠğĞðÐßþÞ€£¥₹"

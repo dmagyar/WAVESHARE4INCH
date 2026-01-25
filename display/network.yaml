@@ -1,0 +1,42 @@
+# Network configuration - wifi, api, ota, captive_portal, http_request
+
+api:
+  encryption:
+    key: !secret api_key
+  on_client_connected:
+    - if:
+        condition:
+          lambda: 'return (0 == client_info.find("Home Assistant "));'
+        then:
+          - lvgl.widget.show: lbl_hastatus
+          - lvgl.widget.hide: boot_screen
+  on_client_disconnected:
+    - if:
+        condition:
+          lambda: 'return (0 == client_info.find("Home Assistant "));'
+        then:
+          - lvgl.widget.hide: lbl_hastatus
+
+ota:
+  - platform: esphome
+    password: "d5878f0b00c38301583cc8f46702feb2"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  manual_ip:
+    static_ip: 10.119.2.71
+    gateway: 10.119.2.1
+    subnet: 255.255.255.0
+    dns1: 10.119.0.1
+  on_connect:
+    - component.update: cam_bg
+  ap:
+    ssid: "Ha-Panel-3 Fallback Hotspot"
+    password: !secret wifi_password
+
+captive_portal:
+
+http_request:
+  useragent: esphome-ha-panel-3
+  timeout: 10s

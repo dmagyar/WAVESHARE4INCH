@@ -1,0 +1,225 @@
+# LVGL base configuration - theme, styles, top_layer
+
+lvgl:
+  displays:
+    - my_display
+  touchscreens:
+    - my_touchscreen
+
+  theme:
+    button:
+      bg_color: 0x333333
+      bg_opa: 85%
+      border_color: 0x333333
+      border_width: 0
+      text_color: 0xFFFFFF
+      pressed:
+        bg_color: 0x111111
+        bg_grad_color: 0x111111
+      checked:
+        bg_color: 0x111111
+        bg_grad_color: 0x111111
+        text_color: 0xf6ff00
+    buttonmatrix:
+      bg_opa: TRANSP
+      border_color: 0x333333
+      border_width: 0
+      text_color: 0xFFFFFF
+      pad_all: 0
+      items:
+        bg_color: 0x333333
+        bg_grad_color: 0x333333
+        bg_grad_dir: VER
+        bg_opa: COVER
+        border_color: 0x333333
+        border_width: 1
+        text_color: 0xFFFFFF
+        pressed:
+          bg_color: 0x111111
+          bg_grad_color: 0x111111
+        checked:
+          bg_color: 0x111111
+          bg_grad_color: 0x111111
+          text_color: 0xEEEEEE
+    switch:
+      border_width: 0
+      outline_opa: TRANSP
+      shadow_width: 0
+      bg_color: 0x076001
+      bg_opa: COVER
+      checked:
+        bg_color: 0xC58402
+        bg_opa: COVER
+        border_width: 0
+        outline_opa: TRANSP
+        shadow_width: 0
+      indicator:
+        bg_opa: TRANSP
+        border_width: 0
+        outline_opa: TRANSP
+        shadow_width: 0
+        checked:
+          bg_color: 0xC58402
+          bg_opa: COVER
+          border_width: 0
+          outline_opa: TRANSP
+          shadow_width: 0
+      knob:
+        bg_color: 0xFFFFFF
+        bg_opa: COVER
+        border_width: 0
+        outline_opa: TRANSP
+        shadow_width: 0
+        checked:
+          bg_color: 0xFFFFFF
+          bg_opa: COVER
+          border_width: 0
+          outline_opa: TRANSP
+          shadow_width: 0
+    slider:
+      border_width: 1
+      border_opa: 30%
+      bg_color: 0x9c9c9c
+      bg_opa: 15%
+      indicator:
+        bg_color: 0x333333
+        bg_grad_color: 0x333333
+        bg_opa: COVER
+      knob:
+        bg_color: 0x444444
+        bg_grad_color: 0x444444
+        bg_opa: COVER
+        border_color: 0x444444
+        border_width: 1
+        text_color: 0xFFFFFF
+
+  style_definitions:
+    - id: header_footer
+      bg_color: 0x444444
+      bg_opa: COVER
+      radius: 0
+      pad_all: 0
+      pad_row: 0
+      pad_column: 2
+      border_width: 0
+      width: 100%
+      height: 40
+    - id: header_footer_btn
+      bg_color: 0x444444
+      bg_opa: COVER
+      radius: 0
+      border_width: 0
+      pad_all: 0
+      height: 40
+      width: 160
+    - id: red_s
+      border_width: 1
+      border_opa: 30%
+      bg_color: 0xFF0000
+      bg_opa: 15%
+
+  top_layer:
+    widgets:
+      - label:
+          text: "\uF1EB"
+          id: lbl_hastatus
+          hidden: true
+          align: top_right
+          x: -2
+          y: 2
+          text_align: right
+          text_color: 0xFFFFFF
+      - label:
+          text: $boiler_on
+          id: heating_status
+          hidden: true
+          align: top_left
+          text_font: top_icons
+          text_align: left
+          text_color: 0xFFFFFF
+      - label:
+          text: $door_open
+          id: front_door_status
+          hidden: true
+          x: 25
+          align: top_left
+          text_font: top_icons
+          text_align: left
+          text_color: 0xFFFFFF
+      - label:
+          text: $door_lock
+          id: lock_door_status
+          hidden: true
+          x: 50
+          align: top_left
+          text_font: top_icons
+          text_align: left
+          text_color: 0xFFFFFF
+      - buttonmatrix:
+          id: top_layer
+          align: bottom_mid
+          width: 100%
+          height: 40
+          styles: header_footer
+          items:
+            styles: header_footer_btn
+          rows:
+            - buttons:
+                - id: page_prev
+                  text: "\uF053"
+                  on_press:
+                    then:
+                      lvgl.page.previous:
+                - id: page_home
+                  text: ""
+                  on_press:
+                    then:
+                      - lvgl.page.show: weather_page
+                      - script.execute: hold_to_restart
+                  on_release:
+                    then:
+                      - script.stop: hold_to_restart
+                - id: page_next
+                  text: "\uF054"
+                  on_press:
+                    then:
+                      lvgl.page.next:
+      - obj:
+          id: boot_screen
+          x: 0
+          y: 0
+          width: 100%
+          height: 100%
+          bg_color: 0x000000
+          bg_opa: COVER
+          radius: 0
+          pad_all: 0
+          border_width: 0
+          widgets:
+            - image:
+                align: CENTER
+                src: boot_logo
+                y: -40
+            - spinner:
+                align: CENTER
+                y: 95
+                height: 50
+                width: 50
+                spin_time: 1s
+                arc_length: 60deg
+                arc_width: 8
+                indicator:
+                  arc_color: 0x18bcf2
+                  arc_width: 8
+          on_press:
+            - lvgl.widget.hide: boot_screen
+
+  page_wrap: true
+  pages:
+    - !include pages/weather_page.yaml
+    - !include pages/lights_3x3_page.yaml
+    - !include pages/wled_page.yaml
+    - !include pages/heating_page.yaml
+    - !include pages/rgbw_light_page.yaml
+    - !include pages/buttons_page.yaml
+    - !include pages/camera_page.yaml

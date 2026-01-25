@@ -1,0 +1,244 @@
+# Heating page
+
+id: heating_page
+widgets:
+  - image:
+      align: CENTER
+      src: back5
+  - obj:
+      layout:
+        type: GRID
+        grid_columns: [FR(1), FR(1), FR(1)]
+        grid_rows: [FR(50), FR(50)]
+      width: 100%
+      height: 90%
+      pad_all: 15
+      pad_top: 22
+      bg_opa: TRANSP
+      border_opa: TRANSP
+      widgets:
+        # Boiler tile
+        - button:
+            id: boiler_heating_btn
+            grid_cell_column_pos: 0
+            grid_cell_row_pos: 0
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            checkable: true
+            align: CENTER
+            width: 100%
+            height: 100%
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $boiler_on
+                  align: CENTER
+                  y: -35
+              - label:
+                  text: "Heating"
+                  long_mode: dot
+                  align: CENTER
+                  y: 0
+              - label:
+                  id: heating_mode
+                  text: "1 Cycle"
+                  text_font: caption
+                  align: BOTTOM_MID
+                  y: -40
+              - switch:
+                  id: heating_continuous_sw
+                  align: BOTTOM_MID
+                  y: -10
+                  width: 80
+                  height: 25
+                  on_click:
+                    - homeassistant.service:
+                        service: input_boolean.toggle
+                        data:
+                          entity_id: input_boolean.heating_continuous
+            on_click:
+              - homeassistant.service:
+                  service: input_boolean.toggle
+                  data:
+                    entity_id: input_boolean.heating_master
+
+        # Temperature setpoint control
+        - obj:
+            id: info_btn
+            grid_cell_column_pos: 0
+            grid_cell_row_pos: 1
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            bg_color: 0x333333
+            bg_opa: 85%
+            border_color: 0x333333
+            border_width: 0
+            text_color: 0xFFFFFF
+            widgets:
+              - button:
+                  align: CENTER
+                  width: 110
+                  height: 35
+                  y: -60
+                  checkable: false
+                  widgets:
+                    - label:
+                        text_font: roboto24
+                        text: "+"
+                        align: CENTER
+                  on_click:
+                    - homeassistant.service:
+                        service: input_number.increment
+                        data:
+                          entity_id: input_number.house_temperature_setpoint
+              - label:
+                  text_font: btn_icons_font2
+                  text: $house_temp
+                  align: CENTER
+                  y: -5
+              - label:
+                  id: house_setpoint_display
+                  text_font: roboto24
+                  text: "--- °C"
+                  align: CENTER
+                  y: 25
+              - button:
+                  align: CENTER
+                  width: 110
+                  height: 35
+                  y: 60
+                  checkable: false
+                  widgets:
+                    - label:
+                        text_font: roboto24
+                        text: "-"
+                        align: CENTER
+                  on_click:
+                    - homeassistant.service:
+                        service: input_number.decrement
+                        data:
+                          entity_id: input_number.house_temperature_setpoint
+
+        # Bedroom
+        - button:
+            id: bedroom_heating_btn
+            checkable: true
+            grid_cell_column_pos: 1
+            grid_cell_row_pos: 0
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $radiator
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Bedroom"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+              - label:
+                  id: display_temp_bedroom
+                  text: ""
+                  text_font: caption
+                  align: CENTER
+                  y: 55
+            on_click:
+              - homeassistant.service:
+                  service: input_boolean.toggle
+                  data:
+                    entity_id: input_boolean.area_bedroom
+
+        # Living room
+        - button:
+            id: living_room_heating_btn
+            checkable: true
+            grid_cell_column_pos: 1
+            grid_cell_row_pos: 1
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $radiator
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Living room"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+              - label:
+                  id: display_temp_living_room
+                  text: ""
+                  text_font: caption
+                  align: CENTER
+                  y: 55
+            on_click:
+              - homeassistant.service:
+                  service: input_boolean.toggle
+                  data:
+                    entity_id: input_boolean.area_living
+
+        # Office
+        - button:
+            id: office_heating_btn
+            checkable: true
+            grid_cell_column_pos: 2
+            grid_cell_row_pos: 0
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $radiator
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Office"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+              - label:
+                  id: display_temp_office
+                  text: ""
+                  text_font: caption
+                  align: CENTER
+                  y: 55
+            on_click:
+              - homeassistant.service:
+                  service: input_boolean.toggle
+                  data:
+                    entity_id: input_boolean.area_office
+
+        # Kids
+        - button:
+            id: kids_heating_btn
+            checkable: true
+            grid_cell_column_pos: 2
+            grid_cell_row_pos: 1
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $radiator
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Kids"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+              - label:
+                  id: display_temp_kids
+                  text: ""
+                  text_font: caption
+                  align: CENTER
+                  y: 55
+            on_click:
+              - homeassistant.service:
+                  service: input_boolean.toggle
+                  data:
+                    entity_id: input_boolean.area_kids

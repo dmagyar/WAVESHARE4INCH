@@ -1,0 +1,108 @@
+# Base configuration - substitutions, esphome, esp32, psram, logger
+
+substitutions:
+  # Display brightness times
+  display_dim_start_hour: "8"
+  display_dim_end_hour: "22"
+  lightbulb: "\U000F1802"
+  boiler_on: "\U000F0238"
+  boiler_off: "\U000F1722"
+  radiator: "\U000F0438"
+  ceiling_light: "\U000F0769"
+  house_temp: "\U000F0F55"
+  door_open: "\U000F081C"
+  door_lock: "\U000F139B"
+  thermometer: "\U000F050F"
+  nightbulb: "\U000F1A4D"
+  arm_alarm: "\U000F068A"
+  disarm_alarm: "\U000F099E"
+  stairs: "\U000F04CD"
+  light_recessed: "\U000F179B"
+  # Weather icons
+  cloudy: "\U000F0590"
+  cloudyalert: "\U000F0F2F"
+  cloudyarrowright: "\U000F0E6E"
+  fog: "\U000F0591"
+  hail: "\U000F0592"
+  hazy: "\U000F0F30"
+  hurricane: "\U000F0898"
+  lightning: "\U000F0593"
+  lightningrainy: "\U000F067E"
+  night: "\U000F0594"
+  nightpartlycloudy: "\U000F0F31"
+  partlycloudy: "\U000F0595"
+  partlylightning: "\U000F0F32"
+  partlyrainy: "\U000F0F33"
+  partlysnowy: "\U000F0F34"
+  partlysnowyrainy: "\U000F0F35"
+  pouring: "\U000F0596"
+  rainy: "\U000F0597"
+  snowy: "\U000F0598"
+  snowyheavy: "\U000F0F36"
+  snowyrainy: "\U000F067F"
+  sunny: "\U000F0599"
+  sunnyalert: "\U000F0F37"
+  sunnyoff: "\U000F14E4"
+  sunset: "\U000F059A"
+  sunsetdown: "\U000F059B"
+  sunsetup: "\U000F059C"
+  tornado: "\U000F0F38"
+  windy: "\U000F059D"
+  windyvariant: "\U000F059E"
+  happyface: "\U000F01F5"
+  sofa: "\U000F04B9"
+  # Weather detail icons
+  pressure_icon: "\U000F0D64"
+  humidity_icon: "\U000F058E"
+  visibility_icon: "\U000F0D02"
+  # Power and battery icons (flash = lightning-bolt)
+  flash_icon: "\U000F0241"
+  battery_full: "\U000F0079"
+  battery_80: "\U000F007A"
+  battery_60: "\U000F007F"
+  battery_40: "\U000F0083"
+  battery_20: "\U000F008D"
+  battery_medium: "\U000F0080"
+  battery_low: "\U000F008E"
+  # Hot water icon (water-drop + thermometer)
+  water_heater_icon: "\U000F1A85"
+  # Home/House icon (simple house)
+  home_icon: "\U000F02DC"
+  # Grid power icon (transmission tower / power lines)
+  grid_power_icon: "\U000F0ECE"
+  # Solar panel icon
+  solar_panel_icon: "\U000F0A72"
+  # Arrow icons for battery current (bold/thick versions)
+  arrow_up: "\U000F005D"
+  arrow_down: "\U000F0045"
+  arrow_up_bold: "\U000F005E"
+  arrow_down_bold: "\U000F0046"
+
+esphome:
+  name: ha-panel-3
+  friendly_name: HA panel 3
+  platformio_options:
+    board_build.flash_mode: dio
+  on_boot:
+    - lvgl.page.show: weather_page
+    - delay: 30s
+    - script.execute: screen_light
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240: "y"
+      CONFIG_ESP32S3_DATA_CACHE_64KB: "y"
+      CONFIG_ESP32S3_DATA_CACHE_LINE_64B: "y"
+      CONFIG_SPIRAM_FETCH_INSTRUCTIONS: y
+      CONFIG_SPIRAM_RODATA: y
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:

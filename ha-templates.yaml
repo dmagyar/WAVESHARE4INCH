@@ -1,0 +1,141 @@
+# Home Assistant Template Sensors for ESP32 Weather Display
+# Place this file in your Home Assistant packages folder
+# Example: /config/packages/buienradar_display.yaml
+
+# These sensors extract weather forecast data from the Buienradar integration
+# and make it available for the ESPHome display
+
+template:
+  - trigger:
+      - platform: time_pattern
+        hours: "/1" # Update every hour
+      - platform: homeassistant
+        event: start
+    action:
+      - action: weather.get_forecasts
+        data:
+          type: daily
+        target:
+          entity_id: weather.buienradar
+        response_variable: daily_forecast
+    sensor:
+      # Today's forecast
+      - name: "Buirdr Rain Today"
+        unique_id: buirdr_rain_today
+        unit_of_measurement: "mm"
+        state: "{{ daily_forecast['weather.buienradar'].forecast[0].precipitation | float(0) }}"
+        icon: mdi:weather-rainy
+
+      - name: "Buirdr Temperature Max Today"
+        unique_id: buirdr_temp_max_today
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[0].temperature | float(0) }}"
+
+      - name: "Buirdr Temperature Min Today"
+        unique_id: buirdr_temp_min_today
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[0].templow | float(0) }}"
+
+      # Day 1 (Tomorrow)
+      - name: "Buirdr Rain Day 1"
+        unique_id: buirdr_rain_day_1
+        unit_of_measurement: "mm"
+        state: "{{ daily_forecast['weather.buienradar'].forecast[1].precipitation | float(0) }}"
+        icon: mdi:weather-rainy
+
+      - name: "Buirdr Temperature Max Day 1"
+        unique_id: buirdr_temp_max_day_1
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[1].temperature | float(0) }}"
+
+      - name: "Buirdr Temperature Min Day 1"
+        unique_id: buirdr_temp_min_day_1
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[1].templow | float(0) }}"
+
+      # Day 2
+      - name: "Buirdr Rain Day 2"
+        unique_id: buirdr_rain_day_2
+        unit_of_measurement: "mm"
+        state: "{{ daily_forecast['weather.buienradar'].forecast[2].precipitation | float(0) }}"
+        icon: mdi:weather-rainy
+
+      - name: "Buirdr Temperature Max Day 2"
+        unique_id: buirdr_temp_max_day_2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[2].temperature | float(0) }}"
+
+      - name: "Buirdr Temperature Min Day 2"
+        unique_id: buirdr_temp_min_day_2
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[2].templow | float(0) }}"
+
+      # Day 3
+      - name: "Buirdr Rain Day 3"
+        unique_id: buirdr_rain_day_3
+        unit_of_measurement: "mm"
+        state: "{{ daily_forecast['weather.buienradar'].forecast[3].precipitation | float(0) }}"
+        icon: mdi:weather-rainy
+
+      - name: "Buirdr Temperature Max Day 3"
+        unique_id: buirdr_temp_max_day_3
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[3].temperature | float(0) }}"
+
+      - name: "Buirdr Temperature Min Day 3"
+        unique_id: buirdr_temp_min_day_3
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[3].templow | float(0) }}"
+
+      # Day 4
+      - name: "Buirdr Rain Day 4"
+        unique_id: buirdr_rain_day_4
+        unit_of_measurement: "mm"
+        state: "{{ daily_forecast['weather.buienradar'].forecast[4].precipitation | float(0) }}"
+        icon: mdi:weather-rainy
+
+      - name: "Buirdr Temperature Max Day 4"
+        unique_id: buirdr_temp_max_day_4
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[4].temperature | float(0) }}"
+
+      - name: "Buirdr Temperature Min Day 4"
+        unique_id: buirdr_temp_min_day_4
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[4].templow | float(0) }}"
+
+      # Day 5
+      - name: "Buirdr Rain Day 5"
+        unique_id: buirdr_rain_day_5
+        unit_of_measurement: "mm"
+        state: "{{ daily_forecast['weather.buienradar'].forecast[5].precipitation | float(0) }}"
+        icon: mdi:weather-rainy
+
+      - name: "Buirdr Temperature Max Day 5"
+        unique_id: buirdr_temp_max_day_5
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[5].temperature | float(0) }}"
+
+      - name: "Buirdr Temperature Min Day 5"
+        unique_id: buirdr_temp_min_day_5
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state: "{{ daily_forecast['weather.buienradar'].forecast[5].templow | float(0) }}"
+
+  # Additional helper sensors for display
+  - sensor:
+      - name: "Buirdr Weather Condition Text"
+        unique_id: buirdr_weather_condition_text
+        state: "{{ state_attr('weather.buienradar', 'friendly_name') }}"
+        icon: mdi:weather-partly-cloudy

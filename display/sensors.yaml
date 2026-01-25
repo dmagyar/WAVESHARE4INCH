@@ -1,0 +1,579 @@
+# Sensors configuration - globals, number, sensor, binary_sensor
+
+globals:
+  - id: cam_page_active
+    type: bool
+    restore_value: no
+    initial_value: "false"
+
+number:
+  - platform: template
+    name: "Red Value"
+    id: red_value
+    min_value: 0
+    max_value: 255
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - homeassistant.action:
+            action: script.set_rgb_colour_light
+            data:
+              light_name: "light.presense_lights_corridor_rgbw"
+              red: !lambda "return (int)id(red_value).state;"
+              green: !lambda "return (int)id(green_value).state;"
+              blue: !lambda "return (int)id(blue_value).state;"
+              white: !lambda "return (int)id(white_value).state;"
+
+  - platform: template
+    name: "Green Value"
+    id: green_value
+    min_value: 0
+    max_value: 255
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - homeassistant.action:
+            action: script.set_rgb_colour_light
+            data:
+              light_name: "light.presense_lights_corridor_rgbw"
+              red: !lambda "return (int)id(red_value).state;"
+              green: !lambda "return (int)id(green_value).state;"
+              blue: !lambda "return (int)id(blue_value).state;"
+              white: !lambda "return (int)id(white_value).state;"
+
+  - platform: template
+    name: "Blue Value"
+    id: blue_value
+    min_value: 0
+    max_value: 255
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - homeassistant.action:
+            action: script.set_rgb_colour_light
+            data:
+              light_name: "light.presense_lights_corridor_rgbw"
+              red: !lambda "return (int)id(red_value).state;"
+              green: !lambda "return (int)id(green_value).state;"
+              blue: !lambda "return (int)id(blue_value).state;"
+              white: !lambda "return (int)id(white_value).state;"
+
+  - platform: template
+    name: "White Value"
+    id: white_value
+    min_value: 0
+    max_value: 255
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - homeassistant.action:
+            action: script.set_rgb_colour_light
+            data:
+              light_name: "light.presense_lights_corridor_rgbw"
+              red: !lambda "return (int)id(red_value).state;"
+              green: !lambda "return (int)id(green_value).state;"
+              blue: !lambda "return (int)id(blue_value).state;"
+              white: !lambda "return (int)id(white_value).state;"
+
+  # WLED Living Room Controls
+  - platform: template
+    name: "WLED Red"
+    id: wled_red_value
+    min_value: 0
+    max_value: 255
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - homeassistant.service:
+            service: light.turn_on
+            data_template:
+              entity_id: light.livingroom
+              rgbw_color: !lambda |-
+                char buf[32];
+                snprintf(buf, sizeof(buf), "[%d,%d,%d,%d]",
+                  (int)id(wled_red_value).state,
+                  (int)id(wled_green_value).state,
+                  (int)id(wled_blue_value).state,
+                  (int)id(wled_white_value).state);
+                return std::string(buf);
+
+  - platform: template
+    name: "WLED Green"
+    id: wled_green_value
+    min_value: 0
+    max_value: 255
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - homeassistant.service:
+            service: light.turn_on
+            data_template:
+              entity_id: light.livingroom
+              rgbw_color: !lambda |-
+                char buf[32];
+                snprintf(buf, sizeof(buf), "[%d,%d,%d,%d]",
+                  (int)id(wled_red_value).state,
+                  (int)id(wled_green_value).state,
+                  (int)id(wled_blue_value).state,
+                  (int)id(wled_white_value).state);
+                return std::string(buf);
+
+  - platform: template
+    name: "WLED Blue"
+    id: wled_blue_value
+    min_value: 0
+    max_value: 255
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - homeassistant.service:
+            service: light.turn_on
+            data_template:
+              entity_id: light.livingroom
+              rgbw_color: !lambda |-
+                char buf[32];
+                snprintf(buf, sizeof(buf), "[%d,%d,%d,%d]",
+                  (int)id(wled_red_value).state,
+                  (int)id(wled_green_value).state,
+                  (int)id(wled_blue_value).state,
+                  (int)id(wled_white_value).state);
+                return std::string(buf);
+
+  - platform: template
+    name: "WLED White"
+    id: wled_white_value
+    min_value: 0
+    max_value: 255
+    step: 1
+    optimistic: true
+    on_value:
+      then:
+        - homeassistant.service:
+            service: light.turn_on
+            data_template:
+              entity_id: light.livingroom
+              rgbw_color: !lambda |-
+                char buf[32];
+                snprintf(buf, sizeof(buf), "[%d,%d,%d,%d]",
+                  (int)id(wled_red_value).state,
+                  (int)id(wled_green_value).state,
+                  (int)id(wled_blue_value).state,
+                  (int)id(wled_white_value).state);
+                return std::string(buf);
+
+sensor:
+  - platform: uptime
+    id: uptime_internal
+
+  - platform: wifi_signal
+    name: "WiFi Signal dB"
+    id: wifi_signal_db
+    update_interval: 60s
+    entity_category: "diagnostic"
+
+  - platform: copy
+    source_id: wifi_signal_db
+    name: "WiFi Percent"
+    filters:
+      - lambda: return min(max(2 * (x + 100.0), 0.0), 100.0);
+    unit_of_measurement: "%"
+    entity_category: "diagnostic"
+    device_class: ""
+
+  # --- EXTERNAL WEATHER SENSORS ---
+  - platform: homeassistant
+    id: external_temp_sensor
+    entity_id: sensor.th_buiten_62a9_temperature
+    on_value:
+      - lvgl.label.update:
+          id: th_buiten_temp
+          text:
+            format: "%.1f"
+            args: ["x"]
+
+  - platform: homeassistant
+    id: external_hum_sensor
+    entity_id: sensor.th_buiten_62a9_humidity
+    on_value:
+      - lvgl.label.update:
+          id: th_buiten_hum
+          text:
+            format: "%.0f%%"
+            args: ["x"]
+
+  # ------------------------------------
+  - platform: homeassistant
+    id: house_setpoint_ha
+    entity_id: input_number.house_temperature_setpoint
+    on_value:
+      - logger.log: id(house_setpoint_ha).state.c_str()
+      - lvgl.label.update:
+          id: house_setpoint_display
+          text:
+            format: "%.1f °C"
+            args: ["id(house_setpoint_ha).state"]
+
+  - platform: homeassistant
+    id: temp_sensor_bedroom
+    entity_id: sensor.bedroom_th_temperature
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: display_temp_bedroom
+            text:
+              format: "$thermometer %.1f °C"
+              args: ["id(temp_sensor_bedroom).state"]
+
+  - platform: homeassistant
+    id: temp_sensor_office
+    entity_id: sensor.office_th_temperature
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: display_temp_office
+            text:
+              format: "$thermometer %.1f °C"
+              args: ["id(temp_sensor_office).state"]
+
+  - platform: homeassistant
+    id: temp_sensor_kids
+    entity_id: sensor.kids_th_temperature
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: display_temp_kids
+            text:
+              format: "$thermometer %.1f °C"
+              args: ["id(temp_sensor_kids).state"]
+
+  - platform: homeassistant
+    id: temp_sensor_living_room
+    entity_id: sensor.living_room_th_temperature
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: display_temp_living_room
+            text:
+              format: "$thermometer %.1f °C"
+              args: ["id(temp_sensor_living_room).state"]
+
+  # Grid Power sensor (Import/Export)
+  - platform: homeassistant
+    id: house_power_sensor
+    entity_id: sensor.house_active_power
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: house_power_value
+            text:
+              format: "%.0f W"
+              args: ["id(house_power_sensor).state"]
+        # Update power icon color based on power level
+        - lambda: |-
+            float power = id(house_power_sensor).state;
+            if (power < 0) {
+              lv_obj_set_style_text_color(id(power_icon), lv_color_hex(0x66CCFF), LV_STATE_DEFAULT);
+            } else if (power < 1500) {
+              lv_obj_set_style_text_color(id(power_icon), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
+            } else if (power < 3000) {
+              lv_obj_set_style_text_color(id(power_icon), lv_color_hex(0xFFFF00), LV_STATE_DEFAULT);
+            } else if (power < 6000) {
+              lv_obj_set_style_text_color(id(power_icon), lv_color_hex(0xFFA500), LV_STATE_DEFAULT);
+            } else {
+              lv_obj_set_style_text_color(id(power_icon), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
+            }
+
+  # Home Consumption sensor
+  - platform: homeassistant
+    id: home_consumption_sensor
+    entity_id: sensor.deye15kmodbus_deye15k_load_totalpower
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: home_consumption_value
+            text:
+              format: "%.0f W"
+              args: ["id(home_consumption_sensor).state"]
+        # Update home consumption icon color based on consumption level
+        - lambda: |-
+            float consumption = id(home_consumption_sensor).state;
+            if (consumption < 2000) {
+              lv_obj_set_style_text_color(id(home_consumption_icon), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
+            } else if (consumption < 4000) {
+              lv_obj_set_style_text_color(id(home_consumption_icon), lv_color_hex(0xFFFF00), LV_STATE_DEFAULT);
+            } else if (consumption < 6000) {
+              lv_obj_set_style_text_color(id(home_consumption_icon), lv_color_hex(0xFFA500), LV_STATE_DEFAULT);
+            } else {
+              lv_obj_set_style_text_color(id(home_consumption_icon), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
+            }
+
+  # Water Heater temperature sensor
+  - platform: homeassistant
+    id: water_heater_temp_sensor
+    entity_id: water_heater.water_heater
+    attribute: current_temperature
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: water_heater_value
+            text:
+              format: "%.0f °C"
+              args: ["id(water_heater_temp_sensor).state"]
+        # Update water heater icon color based on temperature
+        - lambda: |-
+            float temp = id(water_heater_temp_sensor).state;
+            if (temp > 45) {
+              lv_obj_set_style_text_color(id(water_heater_icon), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
+            } else if (temp >= 39) {
+              lv_obj_set_style_text_color(id(water_heater_icon), lv_color_hex(0xFFA500), LV_STATE_DEFAULT);
+            } else if (temp >= 33) {
+              lv_obj_set_style_text_color(id(water_heater_icon), lv_color_hex(0xFFFF00), LV_STATE_DEFAULT);
+            } else {
+              lv_obj_set_style_text_color(id(water_heater_icon), lv_color_hex(0x66CCFF), LV_STATE_DEFAULT);
+            }
+
+  # Battery SoC sensor
+  - platform: homeassistant
+    id: battery_soc_sensor
+    entity_id: sensor.deye15kmodbus_deye15k_battery_soc
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: battery_soc_value
+            text:
+              format: "%.0f%%"
+              args: ["id(battery_soc_sensor).state"]
+        # Update battery icon and color based on SoC level
+        - lambda: |-
+            float soc = id(battery_soc_sensor).state;
+            if (soc >= 75) {
+              lv_label_set_text(id(battery_icon), "$battery_full");
+              lv_obj_set_style_text_color(id(battery_icon), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
+            } else if (soc >= 50) {
+              lv_label_set_text(id(battery_icon), "$battery_60");
+              lv_obj_set_style_text_color(id(battery_icon), lv_color_hex(0xFFFF00), LV_STATE_DEFAULT);
+            } else if (soc >= 30) {
+              lv_label_set_text(id(battery_icon), "$battery_40");
+              lv_obj_set_style_text_color(id(battery_icon), lv_color_hex(0xFFA500), LV_STATE_DEFAULT);
+            } else {
+              lv_label_set_text(id(battery_icon), "$battery_20");
+              lv_obj_set_style_text_color(id(battery_icon), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
+            }
+
+  # Battery Current sensor
+  - platform: homeassistant
+    id: battery_current_sensor
+    entity_id: sensor.deye15kmodbus_deye15k_battery_current
+    on_value:
+      then:
+        - lambda: |-
+            float current = id(battery_current_sensor).state;
+            float abs_current = fabs(current);
+
+            // Update current value display (no decimal, with "A" suffix)
+            char buf[10];
+            snprintf(buf, sizeof(buf), "%.0fA", abs_current);
+            lv_label_set_text(id(battery_current_value), buf);
+
+            // Negative = charging (green arrow up), Positive = discharging (red arrow down)
+            if (current < 0) {
+              lv_label_set_text(id(battery_current_arrow), "$arrow_up_bold");
+              lv_obj_set_style_text_color(id(battery_current_arrow), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
+            } else {
+              lv_label_set_text(id(battery_current_arrow), "$arrow_down_bold");
+              lv_obj_set_style_text_color(id(battery_current_arrow), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
+            }
+
+  # Solar Power sensors (sum of 3 sources)
+  - platform: homeassistant
+    id: solaredge_power_sensor
+    entity_id: sensor.solaredge_ac_power
+    internal: true
+
+  - platform: homeassistant
+    id: deye_pv1_power_sensor
+    entity_id: sensor.deye15kmodbus_deye15k_pv1_power
+    internal: true
+
+  - platform: homeassistant
+    id: deye_pv2_power_sensor
+    entity_id: sensor.deye15kmodbus_deye15k_pv2_power
+    internal: true
+    on_value:
+      then:
+        # Calculate total solar power when any value updates
+        - lambda: |-
+            float total_solar = 0;
+            if (!isnan(id(solaredge_power_sensor).state)) {
+              total_solar += id(solaredge_power_sensor).state;
+            }
+            if (!isnan(id(deye_pv1_power_sensor).state)) {
+              total_solar += id(deye_pv1_power_sensor).state;
+            }
+            if (!isnan(id(deye_pv2_power_sensor).state)) {
+              total_solar += id(deye_pv2_power_sensor).state;
+            }
+
+            char buf[12];
+            snprintf(buf, sizeof(buf), "%.0f W", total_solar);
+            lv_label_set_text(id(solar_power_value), buf);
+
+            // Update solar icon color - yellow when producing, gray when not
+            if (total_solar > 0) {
+              lv_obj_set_style_text_color(id(solar_icon), lv_color_hex(0xFFFF00), LV_STATE_DEFAULT);
+            } else {
+              lv_obj_set_style_text_color(id(solar_icon), lv_color_hex(0x888888), LV_STATE_DEFAULT);
+            }
+
+  # --- FORECAST RAIN SENSORS ---
+  # Today's rain (from buienradar forecast template sensor)
+  - platform: homeassistant
+    id: rain_today_sensor
+    entity_id: sensor.buirdr_rain_today
+    on_value:
+      then:
+        - lambda: |-
+            float rain = id(rain_today_sensor).state;
+            int dots = (int)(rain / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_today_1), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_today_2), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_today_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_today_4), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_today_5), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+
+  - platform: homeassistant
+    id: forecast_rain_1_sensor
+    entity_id: sensor.buirdr_rain_day_1
+    on_value:
+      then:
+        - lambda: |-
+            float rain = id(forecast_rain_1_sensor).state;
+            int dots = (int)(rain / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_1_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_1_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_1_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_1_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_1_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+
+  - platform: homeassistant
+    id: forecast_rain_2_sensor
+    entity_id: sensor.buirdr_rain_day_2
+    on_value:
+      then:
+        - lambda: |-
+            float rain = id(forecast_rain_2_sensor).state;
+            int dots = (int)(rain / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_2_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_2_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_2_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_2_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_2_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+
+  - platform: homeassistant
+    id: forecast_rain_3_sensor
+    entity_id: sensor.buirdr_rain_day_3
+    on_value:
+      then:
+        - lambda: |-
+            float rain = id(forecast_rain_3_sensor).state;
+            int dots = (int)(rain / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_3_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_3_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_3_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_3_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_3_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+
+  - platform: homeassistant
+    id: forecast_rain_4_sensor
+    entity_id: sensor.buirdr_rain_day_4
+    on_value:
+      then:
+        - lambda: |-
+            float rain = id(forecast_rain_4_sensor).state;
+            int dots = (int)(rain / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_4_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_4_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_4_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_4_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_4_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+
+  - platform: homeassistant
+    id: forecast_rain_5_sensor
+    entity_id: sensor.buirdr_rain_day_5
+    on_value:
+      then:
+        - lambda: |-
+            float rain = id(forecast_rain_5_sensor).state;
+            int dots = (int)(rain / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_5_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_5_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_5_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_5_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_5_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+
+  # --- FORECAST TEMP SENSORS ---
+  - platform: homeassistant
+    id: forecast_temp_1_sensor
+    entity_id: sensor.buirdr_temp_max_day_1
+    on_value:
+      - lvgl.label.update:
+          id: forecast_temp_1
+          text:
+            format: "%.0f°"
+            args: ["x"]
+
+  - platform: homeassistant
+    id: forecast_temp_2_sensor
+    entity_id: sensor.buirdr_temp_max_day_2
+    on_value:
+      - lvgl.label.update:
+          id: forecast_temp_2
+          text:
+            format: "%.0f°"
+            args: ["x"]
+
+  - platform: homeassistant
+    id: forecast_temp_3_sensor
+    entity_id: sensor.buirdr_temp_max_day_3
+    on_value:
+      - lvgl.label.update:
+          id: forecast_temp_3
+          text:
+            format: "%.0f°"
+            args: ["x"]
+
+  - platform: homeassistant
+    id: forecast_temp_4_sensor
+    entity_id: sensor.buirdr_temp_max_day_4
+    on_value:
+      - lvgl.label.update:
+          id: forecast_temp_4
+          text:
+            format: "%.0f°"
+            args: ["x"]
+
+  - platform: homeassistant
+    id: forecast_temp_5_sensor
+    entity_id: sensor.buirdr_temp_max_day_5
+    on_value:
+      - lvgl.label.update:
+          id: forecast_temp_5
+          text:
+            format: "%.0f°"
+            args: ["x"]
+# NOTE: The 'text_sensor' block that was here has been removed to avoid conflicts.
+# Use your existing text_sensors.yaml for that configuration.
+#

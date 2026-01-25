@@ -1,0 +1,162 @@
+# Buttons page (2x3 grid)
+
+id: buttons_page1
+widgets:
+  - image:
+      align: CENTER
+      src: back6
+  - obj:
+      layout:
+        type: GRID
+        grid_columns: [FR(1), FR(1), FR(1)]
+        grid_rows: [FR(50), FR(50)]
+      width: 100%
+      height: 90%
+      pad_all: 15
+      pad_top: 22
+      bg_opa: TRANSP
+      border_opa: TRANSP
+      widgets:
+        - button:
+            id: light_office_btn
+            checkable: true
+            grid_cell_column_pos: 0
+            grid_cell_row_pos: 0
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $lightbulb
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Office"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+            on_click:
+              - homeassistant.service:
+                  service: switch.toggle
+                  data_template:
+                    entity_id: switch.office_light
+
+        - button:
+            id: light_outside_btn
+            checkable: true
+            grid_cell_column_pos: 0
+            grid_cell_row_pos: 1
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $nightbulb
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Outside"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+            on_click:
+              - homeassistant.service:
+                  service: light.toggle
+                  data_template:
+                    entity_id: light.ha_panel_2_panel_switch_1
+
+        - button:
+            id: light_kids_btn
+            checkable: true
+            grid_cell_column_pos: 1
+            grid_cell_row_pos: 0
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $lightbulb
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Kids"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+            on_click:
+              - homeassistant.service:
+                  service: switch.toggle
+                  data_template:
+                    entity_id: switch.kids_switch_left
+
+        - button:
+            id: light_bedroom_btn
+            checkable: true
+            grid_cell_column_pos: 1
+            grid_cell_row_pos: 1
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $lightbulb
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Bedroom"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+            on_click:
+              - homeassistant.service:
+                  service: light.toggle
+                  data_template:
+                    entity_id: light.bedroom_switch_l1
+
+        - button:
+            id: light_living_room_btn
+            checkable: true
+            grid_cell_column_pos: 2
+            grid_cell_row_pos: 0
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $lightbulb
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Living Room"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+            on_click:
+              - homeassistant.service:
+                  service: light.toggle
+                  data_template:
+                    entity_id: light.living_room_light_l1
+
+        - button:
+            id: light_bathroom_btn
+            checkable: true
+            grid_cell_column_pos: 2
+            grid_cell_row_pos: 1
+            grid_cell_x_align: STRETCH
+            grid_cell_y_align: STRETCH
+            widgets:
+              - label:
+                  text_font: btn_icons_font
+                  text: $lightbulb
+                  align: CENTER
+                  y: -20
+              - label:
+                  text: "Bathroom"
+                  long_mode: dot
+                  align: CENTER
+                  y: 30
+            on_click:
+              - homeassistant.service:
+                  service: switch.toggle
+                  data_template:
+                    entity_id: switch.bathroom_light
