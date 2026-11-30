@@ -1,9 +1,8 @@
 # ESPHome secrets
 secrets.yaml
 
-# ESPHome build files
+# ESPHome build files (this repo root is also the ESPHome configuration directory)
 .esphome/
-display/.esphome/
 
 # Python
 __pycache__/
