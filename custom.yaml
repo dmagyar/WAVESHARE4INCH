@@ -3005,6 +3005,8 @@ font:
             $humidity_icon,
             $windy,
             $visibility_icon,
+            $arrow_up_bold,
+            $arrow_down_bold,
           ]
 
   - file: "gfonts://Roboto"
@@ -3096,6 +3098,14 @@ font:
             $partlyrainy,
             $hail,
             $windy,
+            $flash_icon,
+            $home_icon,
+            $solar_panel_icon,
+            $battery_full,
+            $battery_60,
+            $battery_40,
+            $battery_20,
+            $water_heater_icon,
           ]
 
   - file: "gfonts://Roboto"
