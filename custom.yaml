@@ -136,7 +136,7 @@ wifi:
 captive_portal:
 
 http_request:
-  useragent: esphome-ha-panel-3
+  useragent: esphome-dm-office-display
   timeout: 10s
 
 #--------------------------------------------
@@ -2722,7 +2722,7 @@ binary_sensor:
 
   - platform: homeassistant
     id: corridor_light
-    entity_id: light.ha_panel_3_panel_switch
+    entity_id: light.dm_office_display_panel_switch
 
   - platform: homeassistant
     id: night_light
