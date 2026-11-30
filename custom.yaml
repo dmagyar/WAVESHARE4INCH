@@ -3204,7 +3204,6 @@ script:
   - id: screen_light
     mode: restart
     then:
-      - lvgl.resume:
       - light.turn_on:
           id: backlight
           brightness: 100%
@@ -3221,10 +3220,12 @@ script:
           brightness: 35%
           transition_length: 5s
       - delay: 1min
-      - light.turn_off:
+      # The screen never blanks: it dims to this floor and stays up. LVGL is
+      # left running, so the meters keep refreshing with nobody touching it.
+      - light.turn_on:
           id: backlight
-      - lvgl.pause:
-          show_snow: true
+          brightness: 15%
+          transition_length: 5s
 
 time:
   - platform: homeassistant
