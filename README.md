@@ -72,18 +72,22 @@ The display uses SPI for the LCD and I2C for the touch controller. Refer to your
 ## Installation
 
 ### 1. Setup Secrets
-Create a `secrets.yaml` file in the root directory:
+This repository root **is** the ESPHome configuration directory, so create
+`secrets.yaml` here, next to `custom.yaml`. It is gitignored. These are the
+five keys the configs actually reference:
 
 ```yaml
 wifi_ssid: "YourWiFiSSID"
 wifi_password: "YourWiFiPassword"
 api_key: "your-esphome-api-encryption-key"
+ota_password: "your-ota-password"
+camera_snap_url: "http://homeassistant.local:8123/api/camera_proxy/camera.your_camera"
 ```
 
 ### 2. Home Assistant Template Sensors
 Add the template sensors to your Home Assistant configuration:
 
-1. Copy `ha-templates.yaml` to your Home Assistant packages folder
+1. Copy `packages/WAVESHARE4INCH/ha-templates.yaml` to your Home Assistant packages folder
 2. Ensure packages are enabled in `configuration.yaml`:
    ```yaml
    homeassistant:
@@ -100,43 +104,69 @@ The template file creates the following sensors:
 ### 3. Customize Configuration
 Edit the configuration files to match your setup:
 
-- **Network Settings**: `display/network.yaml`
+- **Your device**: `custom.yaml`
+  - The file you build and flash. It is a complete single-file config.
+
+- **Network Settings**: `packages/WAVESHARE4INCH/display/network.yaml`
   - Update static IP address
   - Configure WiFi credentials (uses secrets.yaml)
 
-- **Sensor Entity IDs**: `display/sensors.yaml`
+- **Sensor Entity IDs**: `packages/WAVESHARE4INCH/display/sensors.yaml`
   - Update entity IDs to match your Home Assistant sensors
 
-- **Display Settings**: `display/base.yaml`
+- **Display Settings**: `packages/WAVESHARE4INCH/display/base.yaml`
   - Adjust brightness levels
   - Configure dimming schedule
 
 ### 4. Flash the ESP32
 ```bash
-esphome run display.yaml
+esphome run custom.yaml
 ```
 
 Or use the ESPHome Dashboard to upload the configuration.
 
 ## Project Structure
 
+The repo root doubles as the ESPHome configuration directory, so only
+`custom.yaml` sits at the top: the dashboard treats every `.yaml` in this
+directory as a device, which is why the reference config and the Home
+Assistant templates live one level down.
+
+Font and image paths throughout are written as
+`packages/WAVESHARE4INCH/display/...` because ESPHome resolves them against
+the **main** configuration file's directory, not the file that declares them.
+Moving `custom.yaml` elsewhere therefore breaks them.
+
 ```
 .
-├── display/
-│   ├── base.yaml           # Core ESPHome configuration
-│   ├── lvgl_base.yaml      # LVGL display setup
-│   ├── network.yaml        # WiFi and API configuration
-│   ├── sensors.yaml        # Sensor definitions and logic
-│   ├── text_sensors.yaml   # Text sensor definitions
-│   ├── scripts.yaml        # Automation scripts
-│   ├── fonts.yaml          # Font definitions
-│   ├── pages/
-│   │   └── weather_page.yaml  # Main weather display page
-│   └── fonts/              # Font files (Roboto, Nunito)
-├── ha-templates.yaml       # Home Assistant template sensors
-├── secrets.yaml            # WiFi and API credentials (gitignored)
-└── README.md
+├── custom.yaml                          # ESPHome entry point for ha-panel-3
+├── secrets.yaml                         # credentials (gitignored)
+├── README.md
+└── packages/
+    └── WAVESHARE4INCH/
+        ├── display/                     # modular components, merged by packages:
+        │   ├── base.yaml                # substitutions, esphome, esp32, psram, logger
+        │   ├── network.yaml             # wifi, api, ota, captive_portal
+        │   ├── hardware.yaml            # i2c, spi, st7701s, touchscreen, output, light
+        │   ├── lvgl_base.yaml           # LVGL theme, styles, page list
+        │   ├── fonts.yaml               # font definitions
+        │   ├── images.yaml              # image definitions
+        │   ├── sensors.yaml             # globals, number, sensor
+        │   ├── text_sensors.yaml        # text_sensor
+        │   ├── binary_sensors.yaml      # binary_sensor
+        │   ├── scripts.yaml             # script, time, interval
+        │   ├── pages/                   # weather, lights_3x3, wled, heating,
+        │   │                            #   rgbw_light, buttons, camera
+        │   ├── fonts/                   # TTF files (only materialdesignicons
+        │   │                            #   and Nunito-SemiBold are referenced)
+        │   └── images/                  # PNG backgrounds
+        ├── EXAMPLE_CODE.yaml            # complete single-file config, as a reference
+        └── ha-templates.yaml            # Home Assistant template sensors
 ```
+
+`display/display.yaml` merges those component files through `packages:`, so it
+can serve as the entry point instead of `custom.yaml`. `custom.yaml` is
+currently self-contained and does not include it.
 
 ## Configuration
 
@@ -146,7 +176,7 @@ The display automatically adjusts brightness based on time:
 - **10 PM - 8 AM**: 10% brightness (nighttime)
 - Touch the screen to temporarily boost to 100%
 
-Edit times in `display/base.yaml`:
+Edit times in `packages/WAVESHARE4INCH/display/base.yaml`:
 ```yaml
 display_dim_start_hour: "8"
 display_dim_end_hour: "22"

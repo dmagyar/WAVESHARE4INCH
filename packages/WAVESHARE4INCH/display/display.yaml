@@ -1,28 +1,35 @@
-# Main display configuration file
-# This file includes all modular components to create the complete ESPHome configuration
+# Modular component manifest
 #
-# Directory structure:
-# display/
-# ├── display.yaml          <- This file (main entry point)
-# ├── base.yaml             <- substitutions, esphome, esp32, psram, logger
-# ├── network.yaml          <- wifi, api, ota, captive_portal, http_request
-# ├── hardware.yaml         <- i2c, spi, display, touchscreen, output, light, switch
-# ├── fonts.yaml            <- font definitions
-# ├── images.yaml           <- image definitions
-# ├── sensors.yaml          <- globals, number, sensor
-# ├── text_sensors.yaml     <- text_sensor
-# ├── binary_sensors.yaml   <- binary_sensor
-# ├── scripts.yaml          <- script, time, interval
-# ├── lvgl_base.yaml        <- lvgl theme, styles, top_layer, pages
-# └── pages/
-#     ├── weather_page.yaml
-#     ├── clock_page.yaml
-#     ├── lights_3x3_page.yaml
-#     ├── wled_page.yaml
-#     ├── heating_page.yaml
-#     ├── rgbw_light_page.yaml
-#     ├── buttons_page.yaml
-#     └── camera_page.yaml
+# This file merges the component files below into one ESPHome configuration
+# through packages:. The device actually built today is custom.yaml at the
+# repository root, which is self-contained and does not include this file.
+# To use this manifest instead, reference it from a yaml file at the ESPHome
+# configuration root (this repository's root directory):
+#
+#     packages:
+#       waveshare4inch: !include packages/WAVESHARE4INCH/display/display.yaml
+#
+# The !include paths below are relative to this file, so they are unaffected by
+# where the entry point lives. Font and image paths are NOT: ESPHome resolves
+# those against the entry point's directory, which is why fonts.yaml and
+# images.yaml spell theirs out from packages/WAVESHARE4INCH/display/.
+#
+# Contents:
+# display.yaml              <- this file
+# base.yaml                 <- substitutions, esphome, esp32, psram, logger
+# network.yaml              <- wifi, api, ota, captive_portal, http_request
+# hardware.yaml             <- i2c, spi, st7701s display, touchscreen, output, light, switch
+# fonts.yaml                <- font definitions
+# images.yaml               <- image definitions
+# sensors.yaml              <- globals, number, sensor
+# text_sensors.yaml         <- text_sensor
+# binary_sensors.yaml       <- binary_sensor
+# scripts.yaml              <- script, time, interval
+# lvgl_base.yaml            <- lvgl theme, styles, top_layer, page list
+# pages/
+#     weather_page.yaml       lights_3x3_page.yaml   buttons_page.yaml
+#     wled_page.yaml          heating_page.yaml      camera_page.yaml
+#     rgbw_light_page.yaml
 
 packages:
   base: !include base.yaml
