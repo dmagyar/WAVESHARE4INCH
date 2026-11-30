@@ -1,3 +1,21 @@
+# EXAMPLE_CODE.yaml - a complete single-file config for the Waveshare 4" panel,
+# kept as a readable reference next to the modular config under display/.
+#
+# TO USE IT: copy it to the ROOT of your ESPHome configuration directory and
+# build it from there, exactly like custom.yaml:
+#
+#     cp packages/WAVESHARE4INCH/EXAMPLE_CODE.yaml ./ && esphome config EXAMPLE_CODE.yaml
+#
+# The font and image paths below are written as packages/WAVESHARE4INCH/display/...
+# because ESPHome resolves those against the MAIN configuration file's directory,
+# so they only resolve when this file sits at the config root beside packages/.
+#
+# It declares its own device name (ha-panel-3-example) so it will not collide with
+# custom.yaml's ha-panel-3. Change it back if you intend this to BE the device.
+# Note the static IP below is the same as custom.yaml's, so do not flash both.
+#
+# Secrets needed: wifi_ssid, wifi_password, api_key, ota_password, camera_snap_url
+
 substitutions:
   lightbulb: "\U000F1802"
   boiler_on: "\U000F0238"
@@ -47,8 +65,8 @@ substitutions:
   happyface: "\U000F01F5"
 
 esphome:
-  name: ha-panel-3
-  friendly_name: HA panel 3
+  name: ha-panel-3-example
+  friendly_name: HA panel 3 (example)
   platformio_options:
     board_build.flash_mode: dio
   on_boot:
@@ -80,7 +98,7 @@ logger:
 # Enable Home Assistant API
 api:
   encryption:
-    key: "1cR+/avflCSrBSBHYWNc38tMtkqdKifTqz8gmpvy/OA="
+    key: !secret api_key
   on_client_connected:
     - if:
         condition:
@@ -96,7 +114,7 @@ api:
 
 ota:
   - platform: esphome
-    password: "d5878f0b00c38301583cc8f46702feb2"
+    password: !secret ota_password
 
 wifi:
   ssid: !secret wifi_ssid
@@ -1775,35 +1793,35 @@ online_image:
           format: "Camera snapshot download failed"
 
 image:
-  #- file: 'images/back1.png'
+  #- file: 'packages/WAVESHARE4INCH/display/images/back1.png'
   #  id: back1
   #  type: RGB565
 
-  - file: "images/back2.png"
+  - file: "packages/WAVESHARE4INCH/display/images/back2.png"
     id: back2
     type: RGB565
 
-  #- file: 'images/back3.png'
+  #- file: 'packages/WAVESHARE4INCH/display/images/back3.png'
   #  id: back3
   #  type: RGB565
 
-  #- file: 'images/back4.png'
+  #- file: 'packages/WAVESHARE4INCH/display/images/back4.png'
   #  id: back4
   #  type: RGB565
 
-  - file: "images/back5.png"
+  - file: "packages/WAVESHARE4INCH/display/images/back5.png"
     id: back5
     type: RGB565
 
-  - file: "images/back6.png"
+  - file: "packages/WAVESHARE4INCH/display/images/back6.png"
     id: back6
     type: RGB565
 
-  - file: "images/back7.png"
+  - file: "packages/WAVESHARE4INCH/display/images/back7.png"
     id: back7
     type: RGB565
 
-  - file: "images/ha_logo.png"
+  - file: "packages/WAVESHARE4INCH/display/images/ha_logo.png"
     id: boot_logo
     resize: 200x200
     type: RGB565
@@ -1815,7 +1833,7 @@ font:
     size: 24
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf"
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
         glyphs: [
             "\U000F004B",
             "\U000F006E",
@@ -1839,7 +1857,7 @@ font:
     size: 12
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
         glyphs: [$thermometer]
 
   - file: "gfonts://Roboto"
@@ -1847,7 +1865,7 @@ font:
     size: 110
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
         glyphs:
           [
             $cloudy,
@@ -1883,11 +1901,11 @@ font:
             $happyface,
           ]
 
-  - file: "fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
+  - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
     id: top_icons
     glyphs: [$boiler_on, $door_open, $door_lock]
 
-  - file: "fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
+  - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
     id: light32
     size: 32
     bpp: 4
@@ -1908,7 +1926,7 @@ font:
     size: 70
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
         glyphs:
           [
             $nightbulb,
@@ -1927,7 +1945,7 @@ font:
     size: 50
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf" # http://materialdesignicons.com/cdn/7.4.47/
         glyphs:
           [
             $lightbulb,
