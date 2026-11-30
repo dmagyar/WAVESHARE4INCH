@@ -1755,13 +1755,6 @@ sensor:
   - platform: homeassistant
     id: house_active_power
     entity_id: sensor.house_active_power
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: power_display
-            text:
-              format: "%.0f W"
-              args: ["id(house_active_power).state"]
 
   - platform: homeassistant
     id: house_setpoint_ha
@@ -1777,13 +1770,6 @@ sensor:
   - platform: homeassistant
     id: house_temp_sensor
     entity_id: sensor.house_average_temperature
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: display_house_temp
-            text:
-              format: "$house_temp %.1f °C"
-              args: ["id(house_temp_sensor).state"]
 
   - platform: homeassistant
     id: temp_sensor_bedroom
@@ -1924,45 +1910,20 @@ text_sensor:
   - platform: homeassistant
     id: ha_week_day
     entity_id: sensor.week_day
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: display_week_day
-            text: !lambda return id(ha_week_day).state.c_str();
 
   - platform: homeassistant
     id: ha_time
     entity_id: sensor.time
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: display_time
-            text: !lambda return id(ha_time).state.c_str();
 
   - platform: homeassistant
     id: ha_date
     entity_id: sensor.date
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: display_date
-            text: !lambda |-
-              std::string date_str = id(ha_date).state.c_str();
-              std::string year = date_str.substr(0, 4);
-              std::string month = date_str.substr(5, 2);
-              std::string day = date_str.substr(8, 2);
-              return (day + "/" + month + "/" + year).c_str();
 
   - platform: homeassistant
     id: ha_weather_cond
     entity_id: weather.forecast_home
     filters:
       - to_upper
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: display_weather
-            text: !lambda return id(ha_weather_cond).state.c_str();
 
   - platform: template
     id: weather_condition_icon
@@ -1995,21 +1956,11 @@ text_sensor:
     on_value:
       then:
         - logger.log: id(weather_condition_icon).state.c_str()
-        - lvgl.label.update:
-            id: display_weather_icon
-            text: !lambda return id(weather_condition_icon).state.c_str();
 
   - platform: homeassistant
     id: ha_weather_temp
     entity_id: weather.forecast_home
     attribute: temperature
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: display_temp
-            text:
-              format: "\U000F050F %s °C"
-              args: ["id(ha_weather_temp).state.c_str()"]
 
   # WLED Living Room RGBW Color Sync
   - platform: homeassistant
@@ -2478,24 +2429,10 @@ binary_sensor:
   - platform: homeassistant
     id: stairs_light
     entity_id: switch.stairs_light
-    trigger_on_initial_state: true
-    on_state:
-      then:
-        - lvgl.widget.update:
-            id: stairs_light_btn
-            state:
-              checked: !lambda "return x;"
 
   - platform: homeassistant
     id: corridor_light
     entity_id: light.ha_panel_3_panel_switch
-    trigger_on_initial_state: true
-    on_state:
-      then:
-        - lvgl.widget.update:
-            id: corridor_light_btn
-            state:
-              checked: !lambda "return x;"
 
   - platform: homeassistant
     id: night_light
@@ -2503,10 +2440,6 @@ binary_sensor:
     trigger_on_initial_state: true
     on_state:
       then:
-        - lvgl.widget.update:
-            id: night_light_btn
-            state:
-              checked: !lambda "return x;"
         - lvgl.widget.update:
             id: night_light_btn2
             state:
@@ -3016,7 +2949,7 @@ script:
           brightness: 50%
           transition_length: 2s
       - delay: 2min
-      - lvgl.page.show: clock_page
+      - lvgl.page.show: weather_page
       - light.turn_on:
           id: backlight
           brightness: 35%
