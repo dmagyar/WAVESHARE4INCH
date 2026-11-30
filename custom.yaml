@@ -62,6 +62,8 @@ substitutions:
   arrow_up_bold: "\U000F005E"
   arrow_down_bold: "\U000F0046"
   water_heater_icon: "\U000F1A85"
+  heat_pump_icon: "\U000F1A43"
+  cop_icon: "\U000F029A"
 
 esphome:
   name: dm-office-display
@@ -446,47 +448,56 @@ lvgl:
                   scrollbar_mode: "OFF"
                   widgets:
                     # Heat pump: buffer temperature, heating CoP and a tile that
-                    # toggles switch.panasonic_heatpump_set_heatpump. Smaller type
-                    # than the energy meters, and below where they overlap this cell.
+                    # toggles switch.panasonic_heatpump_set_heatpump. Icons are
+                    # roboto40 at the same 48px row pitch as the energy meters, so
+                    # the three blocks read as one column.
                     - label:
                         id: hp_buffer_icon
                         align: top_left
-                        x: 6
-                        y: 56
-                        text: $house_temp
-                        text_font: roboto24
+                        x: 4
+                        y: 0
+                        text: $thermometer
+                        text_font: roboto40
                         text_color: 0xFFA500
                     - label:
                         id: hp_buffer_value
                         align: top_left
-                        x: 38
-                        y: 54
+                        x: 58
+                        y: -4
                         text: "--- °C"
-                        text_font: roboto24
+                        text_font: roboto40
                         text_color: 0xFFFFFF
                     - label:
-                        id: hp_cop_caption
+                        id: hp_cop_icon
                         align: top_left
-                        x: 6
-                        y: 92
-                        text: "CoP"
-                        text_font: roboto24
+                        x: 4
+                        y: 48
+                        text: $cop_icon
+                        text_font: roboto40
                         text_color: 0xFFA500
                     - label:
                         id: hp_cop_value
                         align: top_left
-                        x: 44
-                        y: 92
+                        x: 58
+                        y: 44
                         text: "--.-"
-                        text_font: roboto24
+                        text_font: roboto40
                         text_color: 0xFFFFFF
+                    - label:
+                        id: hp_state_icon
+                        align: top_left
+                        x: 4
+                        y: 96
+                        text: $heat_pump_icon
+                        text_font: roboto40
+                        text_color: 0x888888
                     - button:
                         id: hp_set_btn
                         align: top_left
-                        x: 4
-                        y: 124
-                        width: 150
-                        height: 40
+                        x: 58
+                        y: 92
+                        width: 130
+                        height: 44
                         bg_color: 0x444444
                         radius: 10
                         on_click:
@@ -498,7 +509,6 @@ lvgl:
                               text: "HP: --"
                               text_font: roboto24
                               text_color: 0x888888
-
               # Bottom-right quadrant - hot water
               - obj:
                   grid_cell_column_pos: 1
@@ -3015,12 +3025,16 @@ switch:
       - lvgl.label.update:
           id: hp_set_label
           text: "HP ON"
-      - lambda: 'lv_obj_set_style_text_color(id(hp_set_label), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);'
+      - lambda: |-
+          lv_obj_set_style_text_color(id(hp_set_label), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
+          lv_obj_set_style_text_color(id(hp_state_icon), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
     on_turn_off:
       - lvgl.label.update:
           id: hp_set_label
           text: "HP OFF"
-      - lambda: 'lv_obj_set_style_text_color(id(hp_set_label), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);'
+      - lambda: |-
+          lv_obj_set_style_text_color(id(hp_set_label), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
+          lv_obj_set_style_text_color(id(hp_state_icon), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
 
 #-------------------------------------------
 # Internal outputs
@@ -3241,6 +3255,9 @@ font:
             $battery_40,
             $battery_20,
             $water_heater_icon,
+            $thermometer,
+            $cop_icon,
+            $heat_pump_icon,
           ]
 
   - file: "gfonts://Roboto"
