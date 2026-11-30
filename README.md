@@ -74,15 +74,17 @@ The display uses SPI for the LCD and I2C for the touch controller. Refer to your
 ### 1. Setup Secrets
 This repository root **is** the ESPHome configuration directory, so create
 `secrets.yaml` here, next to `custom.yaml`. It is gitignored. These are the
-five keys the configs actually reference:
+four keys the configs actually reference:
 
 ```yaml
 wifi_ssid: "YourWiFiSSID"
 wifi_password: "YourWiFiPassword"
 api_key: "your-esphome-api-encryption-key"
-ota_password: "your-ota-password"
 camera_snap_url: "http://homeassistant.local:8123/api/camera_proxy/camera.your_camera"
 ```
+
+`ota_password` is not used: `ota:` authenticates with the same `api:` encryption
+key, which is why ESPHome warns about keeping a password as well.
 
 ### 2. Home Assistant Template Sensors
 Add the template sensors to your Home Assistant configuration:

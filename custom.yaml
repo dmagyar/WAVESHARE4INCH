@@ -105,7 +105,10 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    # No password: a bare encryption: block inherits the api: encryption: key, so
+    # the device stores one Noise key for API and OTA instead of both a key and a
+    # password. That is what the ESPHome warning is asking for.
+    encryption:
 
 wifi:
   ssid: !secret wifi_ssid

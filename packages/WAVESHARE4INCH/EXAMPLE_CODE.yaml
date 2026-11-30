@@ -14,7 +14,7 @@
 # custom.yaml's ha-panel-3. Change it back if you intend this to BE the device.
 # Note the static IP below is the same as custom.yaml's, so do not flash both.
 #
-# Secrets needed: wifi_ssid, wifi_password, api_key, ota_password, camera_snap_url
+# Secrets needed: wifi_ssid, wifi_password, api_key, camera_snap_url
 
 substitutions:
   lightbulb: "\U000F1802"
@@ -114,7 +114,10 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    # No password: a bare encryption: block inherits the api: encryption: key, so
+    # the device stores one Noise key for API and OTA instead of both a key and a
+    # password. That is what the ESPHome warning is asking for.
+    encryption:
 
 wifi:
   ssid: !secret wifi_ssid
