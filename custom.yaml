@@ -697,6 +697,63 @@ lvgl:
                         text: "MON"
                         text_font: roboto24
                         text_color: 0xAAAAAA
+                    # Rain: one dot per 2mm, filling from the bottom up.
+                    # Same 6px gauge as packages/WAVESHARE4INCH/display/pages/weather_page.yaml.
+                    - obj:
+                        id: rain_dot_1_1
+                        align: top_right
+                        x: 2
+                        y: 2
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_1_2
+                        align: top_right
+                        x: 2
+                        y: 10
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_1_3
+                        align: top_right
+                        x: 2
+                        y: 18
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_1_4
+                        align: top_right
+                        x: 2
+                        y: 26
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_1_5
+                        align: top_right
+                        x: 2
+                        y: 34
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
 
               # Day 2
               - obj:
@@ -734,6 +791,63 @@ lvgl:
                         text: "TUE"
                         text_font: roboto24
                         text_color: 0xAAAAAA
+                    # Rain: one dot per 2mm, filling from the bottom up.
+                    # Same 6px gauge as packages/WAVESHARE4INCH/display/pages/weather_page.yaml.
+                    - obj:
+                        id: rain_dot_2_1
+                        align: top_right
+                        x: 2
+                        y: 2
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_2_2
+                        align: top_right
+                        x: 2
+                        y: 10
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_2_3
+                        align: top_right
+                        x: 2
+                        y: 18
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_2_4
+                        align: top_right
+                        x: 2
+                        y: 26
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_2_5
+                        align: top_right
+                        x: 2
+                        y: 34
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
 
               # Day 3
               - obj:
@@ -771,6 +885,63 @@ lvgl:
                         text: "WED"
                         text_font: roboto24
                         text_color: 0xAAAAAA
+                    # Rain: one dot per 2mm, filling from the bottom up.
+                    # Same 6px gauge as packages/WAVESHARE4INCH/display/pages/weather_page.yaml.
+                    - obj:
+                        id: rain_dot_3_1
+                        align: top_right
+                        x: 2
+                        y: 2
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_3_2
+                        align: top_right
+                        x: 2
+                        y: 10
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_3_3
+                        align: top_right
+                        x: 2
+                        y: 18
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_3_4
+                        align: top_right
+                        x: 2
+                        y: 26
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_3_5
+                        align: top_right
+                        x: 2
+                        y: 34
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
 
               # Day 4
               - obj:
@@ -808,6 +979,63 @@ lvgl:
                         text: "THU"
                         text_font: roboto24
                         text_color: 0xAAAAAA
+                    # Rain: one dot per 2mm, filling from the bottom up.
+                    # Same 6px gauge as packages/WAVESHARE4INCH/display/pages/weather_page.yaml.
+                    - obj:
+                        id: rain_dot_4_1
+                        align: top_right
+                        x: 2
+                        y: 2
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_4_2
+                        align: top_right
+                        x: 2
+                        y: 10
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_4_3
+                        align: top_right
+                        x: 2
+                        y: 18
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_4_4
+                        align: top_right
+                        x: 2
+                        y: 26
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_4_5
+                        align: top_right
+                        x: 2
+                        y: 34
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
 
               # Day 5
               - obj:
@@ -845,6 +1073,63 @@ lvgl:
                         text: "FRI"
                         text_font: roboto24
                         text_color: 0xAAAAAA
+                    # Rain: one dot per 2mm, filling from the bottom up.
+                    # Same 6px gauge as packages/WAVESHARE4INCH/display/pages/weather_page.yaml.
+                    - obj:
+                        id: rain_dot_5_1
+                        align: top_right
+                        x: 2
+                        y: 2
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_5_2
+                        align: top_right
+                        x: 2
+                        y: 10
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_5_3
+                        align: top_right
+                        x: 2
+                        y: 18
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_5_4
+                        align: top_right
+                        x: 2
+                        y: 26
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
+                    - obj:
+                        id: rain_dot_5_5
+                        align: top_right
+                        x: 2
+                        y: 34
+                        width: 6
+                        height: 6
+                        radius: 3
+                        bg_color: 0x333333
+                        bg_opa: COVER
+                        border_opa: TRANSP
 
     ##########################################################################################################
     - id: wled_page
@@ -2532,6 +2817,16 @@ text_sensor:
             text:
               format: "%smm"
               args: ["id(forecast_rain_1_val).state.c_str()"]
+        # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
+        # millimetres come back as a string.
+        - lambda: |-
+            int dots = (int)(atof(id(forecast_rain_1_val).state.c_str()) / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_1_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_1_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_1_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_1_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_1_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
 
   # Forecast Day 2 - Condition Code
   - platform: homeassistant
@@ -2580,6 +2875,16 @@ text_sensor:
             text:
               format: "%smm"
               args: ["id(forecast_rain_2_val).state.c_str()"]
+        # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
+        # millimetres come back as a string.
+        - lambda: |-
+            int dots = (int)(atof(id(forecast_rain_2_val).state.c_str()) / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_2_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_2_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_2_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_2_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_2_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
 
   # Forecast Day 3 - Condition Code
   - platform: homeassistant
@@ -2628,6 +2933,16 @@ text_sensor:
             text:
               format: "%smm"
               args: ["id(forecast_rain_3_val).state.c_str()"]
+        # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
+        # millimetres come back as a string.
+        - lambda: |-
+            int dots = (int)(atof(id(forecast_rain_3_val).state.c_str()) / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_3_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_3_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_3_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_3_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_3_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
 
   # Forecast Day 4 - Condition Code
   - platform: homeassistant
@@ -2676,6 +2991,16 @@ text_sensor:
             text:
               format: "%smm"
               args: ["id(forecast_rain_4_val).state.c_str()"]
+        # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
+        # millimetres come back as a string.
+        - lambda: |-
+            int dots = (int)(atof(id(forecast_rain_4_val).state.c_str()) / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_4_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_4_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_4_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_4_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_4_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
 
   # Forecast Day 5 - Condition Code
   - platform: homeassistant
@@ -2724,6 +3049,16 @@ text_sensor:
             text:
               format: "%smm"
               args: ["id(forecast_rain_5_val).state.c_str()"]
+        # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
+        # millimetres come back as a string.
+        - lambda: |-
+            int dots = (int)(atof(id(forecast_rain_5_val).state.c_str()) / 2.0);
+            if (dots > 5) dots = 5;
+            lv_obj_set_style_bg_color(id(rain_dot_5_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_5_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_5_3), dots >= 3 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_5_2), dots >= 4 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(id(rain_dot_5_1), dots >= 5 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
 
   - platform: template
     name: Uptime
