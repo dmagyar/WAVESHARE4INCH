@@ -6,7 +6,7 @@ font:
     size: 24
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf"
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
         glyphs:
           [
             "\U000F004B",
@@ -45,7 +45,7 @@ font:
     size: 12
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf"
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
         glyphs: [$thermometer]
 
   - file: "gfonts://Roboto"
@@ -53,7 +53,7 @@ font:
     size: 110
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf"
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
         glyphs:
           [
             $cloudy,
@@ -89,11 +89,11 @@ font:
             $happyface,
           ]
 
-  - file: "fonts/materialdesignicons-webfont.ttf"
+  - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
     id: top_icons
     glyphs: [$boiler_on, $door_open, $door_lock]
 
-  - file: "fonts/materialdesignicons-webfont.ttf"
+  - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
     id: light32
     size: 32
     bpp: 4
@@ -104,7 +104,7 @@ font:
     size: 40
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf"
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
         glyphs:
           [
             $cloudy,
@@ -144,7 +144,7 @@ font:
     size: 70
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf"
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
         glyphs:
           [
             $nightbulb,
@@ -163,7 +163,7 @@ font:
     size: 50
     bpp: 4
     extras:
-      - file: "fonts/materialdesignicons-webfont.ttf"
+      - file: "packages/WAVESHARE4INCH/display/fonts/materialdesignicons-webfont.ttf"
         glyphs:
           [
             $lightbulb,
@@ -183,7 +183,7 @@ font:
     size: 90
     bpp: 4
 
-  - file: "fonts/Nunito-SemiBold.ttf"
+  - file: "packages/WAVESHARE4INCH/display/fonts/Nunito-SemiBold.ttf"
     id: nunito24
     size: 24
     bpp: 4
