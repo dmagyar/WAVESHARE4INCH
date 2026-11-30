@@ -17,23 +17,28 @@ online_image:
           format: "Camera snapshot download failed"
 
 image:
-  - file: "packages/WAVESHARE4INCH/display/images/back2.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/back2.png"
     id: back2
     type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/back5.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/back5.png"
     id: back5
     type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/back6.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/back6.png"
     id: back6
     type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/back7.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/back7.png"
     id: back7
     type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/ha_logo.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/ha_logo.png"
     id: boot_logo
     resize: 200x200
     type: RGB565

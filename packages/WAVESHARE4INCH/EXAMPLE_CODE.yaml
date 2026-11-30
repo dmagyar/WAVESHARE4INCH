@@ -79,10 +79,10 @@ esp32:
   board: esp32-s3-devkitc-1
   variant: esp32s3
   flash_size: 16MB
+  cpu_frequency: 240MHZ
   framework:
     type: esp-idf
     sdkconfig_options:
-      CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240: "y"
       CONFIG_ESP32S3_DATA_CACHE_64KB: "y"
       CONFIG_ESP32S3_DATA_CACHE_LINE_64B: "y"
       CONFIG_SPIRAM_FETCH_INSTRUCTIONS: y
@@ -1793,35 +1793,43 @@ online_image:
           format: "Camera snapshot download failed"
 
 image:
-  #- file: 'packages/WAVESHARE4INCH/display/images/back1.png'
+  #- platform: file
+  #  file: 'packages/WAVESHARE4INCH/display/images/back1.png'
   #  id: back1
   #  type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/back2.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/back2.png"
     id: back2
     type: RGB565
 
-  #- file: 'packages/WAVESHARE4INCH/display/images/back3.png'
+  #- platform: file
+  #  file: 'packages/WAVESHARE4INCH/display/images/back3.png'
   #  id: back3
   #  type: RGB565
 
-  #- file: 'packages/WAVESHARE4INCH/display/images/back4.png'
+  #- platform: file
+  #  file: 'packages/WAVESHARE4INCH/display/images/back4.png'
   #  id: back4
   #  type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/back5.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/back5.png"
     id: back5
     type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/back6.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/back6.png"
     id: back6
     type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/back7.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/back7.png"
     id: back7
     type: RGB565
 
-  - file: "packages/WAVESHARE4INCH/display/images/ha_logo.png"
+  - platform: file
+    file: "packages/WAVESHARE4INCH/display/images/ha_logo.png"
     id: boot_logo
     resize: 200x200
     type: RGB565
