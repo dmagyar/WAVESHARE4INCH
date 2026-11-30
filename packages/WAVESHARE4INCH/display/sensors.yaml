@@ -89,8 +89,8 @@ number:
     optimistic: true
     on_value:
       then:
-        - homeassistant.service:
-            service: light.turn_on
+        - homeassistant.action:
+            action: light.turn_on
             data_template:
               entity_id: light.livingroom
               rgbw_color: !lambda |-
@@ -111,8 +111,8 @@ number:
     optimistic: true
     on_value:
       then:
-        - homeassistant.service:
-            service: light.turn_on
+        - homeassistant.action:
+            action: light.turn_on
             data_template:
               entity_id: light.livingroom
               rgbw_color: !lambda |-
@@ -133,8 +133,8 @@ number:
     optimistic: true
     on_value:
       then:
-        - homeassistant.service:
-            service: light.turn_on
+        - homeassistant.action:
+            action: light.turn_on
             data_template:
               entity_id: light.livingroom
               rgbw_color: !lambda |-
@@ -155,8 +155,8 @@ number:
     optimistic: true
     on_value:
       then:
-        - homeassistant.service:
-            service: light.turn_on
+        - homeassistant.action:
+            action: light.turn_on
             data_template:
               entity_id: light.livingroom
               rgbw_color: !lambda |-

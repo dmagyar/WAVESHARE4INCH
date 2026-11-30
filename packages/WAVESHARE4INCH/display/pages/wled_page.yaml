@@ -120,8 +120,8 @@ widgets:
             align: CENTER
       on_click:
         - logger.log: "Dining lamp button clicked!"
-        - homeassistant.service:
-            service: light.toggle
+        - homeassistant.action:
+            action: light.toggle
             data_template:
               entity_id: light.dining_table_lamp
 
@@ -143,8 +143,8 @@ widgets:
             align: CENTER
       on_click:
         - logger.log: "WLED toggle button clicked!"
-        - homeassistant.service:
-            service: light.toggle
+        - homeassistant.action:
+            action: light.toggle
             data_template:
               entity_id: light.livingroom
 
@@ -170,8 +170,8 @@ widgets:
             indicator:
               bg_color: 0x666666
             on_release:
-              - homeassistant.service:
-                  service: light.turn_on
+              - homeassistant.action:
+                  action: light.turn_on
                   data_template:
                     entity_id: light.livingroom
                     brightness: !lambda "return int(x);"
@@ -204,8 +204,8 @@ widgets:
                   align: CENTER
                   long_mode: dot
             on_click:
-              - homeassistant.service:
-                  service: select.select_option
+              - homeassistant.action:
+                  action: select.select_option
                   data_template:
                     entity_id: select.livingroom_preset
                     option: !lambda "return std::string(lv_label_get_text(id(wled_preset_1_label)));"
@@ -223,8 +223,8 @@ widgets:
                   align: CENTER
                   long_mode: dot
             on_click:
-              - homeassistant.service:
-                  service: select.select_option
+              - homeassistant.action:
+                  action: select.select_option
                   data_template:
                     entity_id: select.livingroom_preset
                     option: !lambda "return std::string(lv_label_get_text(id(wled_preset_2_label)));"
@@ -242,8 +242,8 @@ widgets:
                   align: CENTER
                   long_mode: dot
             on_click:
-              - homeassistant.service:
-                  service: select.select_option
+              - homeassistant.action:
+                  action: select.select_option
                   data_template:
                     entity_id: select.livingroom_preset
                     option: !lambda "return std::string(lv_label_get_text(id(wled_preset_3_label)));"
@@ -261,8 +261,8 @@ widgets:
                   align: CENTER
                   long_mode: dot
             on_click:
-              - homeassistant.service:
-                  service: select.select_option
+              - homeassistant.action:
+                  action: select.select_option
                   data_template:
                     entity_id: select.livingroom_preset
                     option: !lambda "return std::string(lv_label_get_text(id(wled_preset_4_label)));"
@@ -280,8 +280,8 @@ widgets:
                   align: CENTER
                   long_mode: dot
             on_click:
-              - homeassistant.service:
-                  service: select.select_option
+              - homeassistant.action:
+                  action: select.select_option
                   data_template:
                     entity_id: select.livingroom_preset
                     option: !lambda "return std::string(lv_label_get_text(id(wled_preset_5_label)));"
@@ -299,8 +299,8 @@ widgets:
                   align: CENTER
                   long_mode: dot
             on_click:
-              - homeassistant.service:
-                  service: select.select_option
+              - homeassistant.action:
+                  action: select.select_option
                   data_template:
                     entity_id: select.livingroom_preset
                     option: !lambda "return std::string(lv_label_get_text(id(wled_preset_6_label)));"

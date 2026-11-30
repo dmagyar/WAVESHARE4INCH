@@ -476,8 +476,8 @@ lvgl:
                         text: $ceiling_light
                         align: CENTER
                   on_click:
-                    - homeassistant.service:
-                        service: light.toggle
+                    - homeassistant.action:
+                        action: light.toggle
                         data_template:
                           entity_id: light.ha_panel_3_panel_switch
 
@@ -494,8 +494,8 @@ lvgl:
                         text: $stairs
                         align: CENTER
                   on_click:
-                    - homeassistant.service:
-                        service: switch.toggle
+                    - homeassistant.action:
+                        action: switch.toggle
                         data_template:
                           entity_id: switch.stairs_light
 
@@ -559,15 +559,15 @@ lvgl:
                         width: 80
                         height: 25
                         on_click:
-                          - homeassistant.service:
-                              service: input_boolean.toggle
+                          - homeassistant.action:
+                              action: input_boolean.toggle
                               data:
                                 entity_id: input_boolean.heating_continuous
 
                   # Tap anywhere on the big tile to toggle Heating Master
                   on_click:
-                    - homeassistant.service:
-                        service: input_boolean.toggle
+                    - homeassistant.action:
+                        action: input_boolean.toggle
                         data:
                           entity_id: input_boolean.heating_master
 
@@ -595,8 +595,8 @@ lvgl:
                               text: "+"
                               align: CENTER
                         on_click:
-                          - homeassistant.service:
-                              service: input_number.increment
+                          - homeassistant.action:
+                              action: input_number.increment
                               data:
                                 entity_id: input_number.house_temperature_setpoint
 
@@ -624,8 +624,8 @@ lvgl:
                               text: "-"
                               align: CENTER
                         on_click:
-                          - homeassistant.service:
-                              service: input_number.decrement
+                          - homeassistant.action:
+                              action: input_number.decrement
                               data:
                                 entity_id: input_number.house_temperature_setpoint
 
@@ -654,8 +654,8 @@ lvgl:
                         align: CENTER
                         y: 55
                   on_click:
-                    - homeassistant.service:
-                        service: input_boolean.toggle
+                    - homeassistant.action:
+                        action: input_boolean.toggle
                         data:
                           entity_id: input_boolean.area_bedroom
 
@@ -684,8 +684,8 @@ lvgl:
                         align: CENTER
                         y: 55
                   on_click:
-                    - homeassistant.service:
-                        service: input_boolean.toggle
+                    - homeassistant.action:
+                        action: input_boolean.toggle
                         data:
                           entity_id: input_boolean.area_living
 
@@ -714,8 +714,8 @@ lvgl:
                         align: CENTER
                         y: 55
                   on_click:
-                    - homeassistant.service:
-                        service: input_boolean.toggle
+                    - homeassistant.action:
+                        action: input_boolean.toggle
                         data:
                           entity_id: input_boolean.area_office
 
@@ -744,8 +744,8 @@ lvgl:
                         align: CENTER
                         y: 55
                   on_click:
-                    - homeassistant.service:
-                        service: input_boolean.toggle
+                    - homeassistant.action:
+                        action: input_boolean.toggle
                         data:
                           entity_id: input_boolean.area_kids
 
@@ -887,8 +887,8 @@ lvgl:
                     bg_color: 0x666666
                   on_value:
                     then:
-                      - homeassistant.service:
-                          service: light.turn_on
+                      - homeassistant.action:
+                          action: light.turn_on
                           data:
                             entity_id: light.presense_lights_corridor_rgbw
                             brightness: !lambda |-
@@ -911,8 +911,8 @@ lvgl:
                   text: $light_recessed
                   align: CENTER
             on_click:
-              - homeassistant.service:
-                  service: light.toggle
+              - homeassistant.action:
+                  action: light.toggle
                   data_template:
                     entity_id: light.presense_lights_corridor_rgbw
 
@@ -956,8 +956,8 @@ lvgl:
                         align: CENTER
                         y: 30
                   on_click:
-                    - homeassistant.service:
-                        service: switch.toggle
+                    - homeassistant.action:
+                        action: switch.toggle
                         data_template:
                           entity_id: switch.office_light
 
@@ -980,8 +980,8 @@ lvgl:
                         align: CENTER
                         y: 30
                   on_click:
-                    - homeassistant.service:
-                        service: light.toggle
+                    - homeassistant.action:
+                        action: light.toggle
                         data_template:
                           entity_id: light.ha_panel_2_panel_switch_1
 
@@ -1004,8 +1004,8 @@ lvgl:
                         align: CENTER
                         y: 30
                   on_click:
-                    - homeassistant.service:
-                        service: switch.toggle
+                    - homeassistant.action:
+                        action: switch.toggle
                         data_template:
                           entity_id: switch.kids_switch_left
 
@@ -1028,8 +1028,8 @@ lvgl:
                         align: CENTER
                         y: 30
                   on_click:
-                    - homeassistant.service:
-                        service: light.toggle
+                    - homeassistant.action:
+                        action: light.toggle
                         data_template:
                           entity_id: light.bedroom_switch_l1
 
@@ -1052,8 +1052,8 @@ lvgl:
                         align: CENTER
                         y: 30
                   on_click:
-                    - homeassistant.service:
-                        service: light.toggle
+                    - homeassistant.action:
+                        action: light.toggle
                         data_template:
                           entity_id: light.living_room_light_l1
 
@@ -1076,8 +1076,8 @@ lvgl:
                         align: CENTER
                         y: 30
                   on_click:
-                    - homeassistant.service:
-                        service: switch.toggle
+                    - homeassistant.action:
+                        action: switch.toggle
                         data_template:
                           entity_id: switch.bathroom_light
 

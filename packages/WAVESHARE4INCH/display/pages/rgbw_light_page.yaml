@@ -131,8 +131,8 @@ widgets:
               bg_color: 0x666666
             on_value:
               then:
-                - homeassistant.service:
-                    service: light.turn_on
+                - homeassistant.action:
+                    action: light.turn_on
                     data:
                       entity_id: light.presense_lights_corridor_rgbw
                       brightness: !lambda "return int(x);"
@@ -154,7 +154,7 @@ widgets:
             text: $light_recessed
             align: CENTER
       on_click:
-        - homeassistant.service:
-            service: light.toggle
+        - homeassistant.action:
+            action: light.toggle
             data_template:
               entity_id: light.presense_lights_corridor_rgbw

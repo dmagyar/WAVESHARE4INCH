@@ -52,13 +52,13 @@ widgets:
                   width: 80
                   height: 25
                   on_click:
-                    - homeassistant.service:
-                        service: input_boolean.toggle
+                    - homeassistant.action:
+                        action: input_boolean.toggle
                         data:
                           entity_id: input_boolean.heating_continuous
             on_click:
-              - homeassistant.service:
-                  service: input_boolean.toggle
+              - homeassistant.action:
+                  action: input_boolean.toggle
                   data:
                     entity_id: input_boolean.heating_master
 
@@ -87,8 +87,8 @@ widgets:
                         text: "+"
                         align: CENTER
                   on_click:
-                    - homeassistant.service:
-                        service: input_number.increment
+                    - homeassistant.action:
+                        action: input_number.increment
                         data:
                           entity_id: input_number.house_temperature_setpoint
               - label:
@@ -114,8 +114,8 @@ widgets:
                         text: "-"
                         align: CENTER
                   on_click:
-                    - homeassistant.service:
-                        service: input_number.decrement
+                    - homeassistant.action:
+                        action: input_number.decrement
                         data:
                           entity_id: input_number.house_temperature_setpoint
 
@@ -145,8 +145,8 @@ widgets:
                   align: CENTER
                   y: 55
             on_click:
-              - homeassistant.service:
-                  service: input_boolean.toggle
+              - homeassistant.action:
+                  action: input_boolean.toggle
                   data:
                     entity_id: input_boolean.area_bedroom
 
@@ -176,8 +176,8 @@ widgets:
                   align: CENTER
                   y: 55
             on_click:
-              - homeassistant.service:
-                  service: input_boolean.toggle
+              - homeassistant.action:
+                  action: input_boolean.toggle
                   data:
                     entity_id: input_boolean.area_living
 
@@ -207,8 +207,8 @@ widgets:
                   align: CENTER
                   y: 55
             on_click:
-              - homeassistant.service:
-                  service: input_boolean.toggle
+              - homeassistant.action:
+                  action: input_boolean.toggle
                   data:
                     entity_id: input_boolean.area_office
 
@@ -238,7 +238,7 @@ widgets:
                   align: CENTER
                   y: 55
             on_click:
-              - homeassistant.service:
-                  service: input_boolean.toggle
+              - homeassistant.action:
+                  action: input_boolean.toggle
                   data:
                     entity_id: input_boolean.area_kids
