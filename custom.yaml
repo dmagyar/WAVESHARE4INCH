@@ -3153,9 +3153,13 @@ binary_sensor:
     id: stairs_light
     entity_id: switch.stairs_light
 
-  - platform: homeassistant
-    id: corridor_light
-    entity_id: light.dm_office_display_panel_switch
+  # The panel's own 240 V relay used to be imported back from Home Assistant
+  # here as `corridor_light`, so a button could mirror its state. The button is
+  # long gone and nothing ever toggled the import, so it was inert: it only
+  # subscribed to light.dm_office_display_panel_switch, which stopped existing
+  # under that name when the node was renamed (Home Assistant keeps the old
+  # entity id, so the relay is still light.ha_panel_3_panel_switch in HA). The
+  # relay itself is unchanged - GPIO40, still exposed as a light entity.
 
   - platform: homeassistant
     id: night_light
