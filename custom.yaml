@@ -3343,24 +3343,14 @@ script:
           id: backlight
           brightness: 100%
           transition_length: 1s
+      # Dimming is switched off: the panel stays at full brightness until the
+      # last touch. The ladder was 100% for 30s, then 50%, then 35% and 15%,
+      # and before that a blank-off plus lvgl.pause; all of it is gone.
       - delay: 30s
-      - light.turn_on:
-          id: backlight
-          brightness: 50%
-          transition_length: 2s
       - delay: 2min
+      # Not dimming - just returning to the weather page once the panel has
+      # been left alone for two and a half minutes.
       - lvgl.page.show: weather_page
-      - light.turn_on:
-          id: backlight
-          brightness: 35%
-          transition_length: 5s
-      - delay: 1min
-      # The screen never blanks: it dims to this floor and stays up. LVGL is
-      # left running, so the meters keep refreshing with nobody touching it.
-      - light.turn_on:
-          id: backlight
-          brightness: 15%
-          transition_length: 5s
 
 time:
   - platform: homeassistant
