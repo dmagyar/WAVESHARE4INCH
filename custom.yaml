@@ -61,10 +61,11 @@ substitutions:
   battery_20: "\U000F008D"
   arrow_up_bold: "\U000F005E"
   arrow_down_bold: "\U000F0046"
+  water_heater_icon: "\U000F1A85"
 
 esphome:
-  name: ha-panel-3
-  friendly_name: HA panel 3
+  name: dm-office-display
+  friendly_name: DM office display
   platformio_options:
     board_build.flash_mode: dio
   on_boot:
@@ -444,7 +445,7 @@ lvgl:
                   border_opa: TRANSP
                   scrollbar_mode: "OFF"
 
-              # Bottom-right quadrant (empty for now)
+              # Bottom-right quadrant - hot water
               - obj:
                   grid_cell_column_pos: 1
                   grid_cell_row_pos: 1
@@ -453,6 +454,23 @@ lvgl:
                   bg_opa: TRANSP
                   border_opa: TRANSP
                   scrollbar_mode: "OFF"
+                  widgets:
+                    # Hot water temperature. Same icon-and-value pair as
+                    # packages/WAVESHARE4INCH/display/pages/weather_page.yaml.
+                    - label:
+                        id: water_heater_icon
+                        align: CENTER
+                        x: -60
+                        text: $water_heater_icon
+                        text_font: roboto40
+                        text_color: 0x66CCFF
+                    - label:
+                        id: water_heater_value
+                        align: CENTER
+                        x: 25
+                        text: "--- °C"
+                        text_font: roboto40
+                        text_color: 0xFFFFFF
 
         # Energy meters: grid, home, solar, battery SoC and charge direction.
         # Over the empty top-left quadrant of the grid above; lifted verbatim from
@@ -1927,6 +1945,30 @@ sensor:
               lv_obj_set_style_text_color(id(home_consumption_icon), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
             }
 
+  # Water Heater temperature sensor
+  - platform: homeassistant
+    id: water_heater_temp_sensor
+    entity_id: water_heater.water_heater
+    attribute: current_temperature
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: water_heater_value
+            text:
+              format: "%.0f °C"
+              args: ["id(water_heater_temp_sensor).state"]
+        # Update water heater icon color based on temperature
+        - lambda: |-
+            float temp = id(water_heater_temp_sensor).state;
+            if (temp > 45) {
+              lv_obj_set_style_text_color(id(water_heater_icon), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
+            } else if (temp >= 39) {
+              lv_obj_set_style_text_color(id(water_heater_icon), lv_color_hex(0xFFA500), LV_STATE_DEFAULT);
+            } else if (temp >= 33) {
+              lv_obj_set_style_text_color(id(water_heater_icon), lv_color_hex(0xFFFF00), LV_STATE_DEFAULT);
+            } else {
+              lv_obj_set_style_text_color(id(water_heater_icon), lv_color_hex(0x66CCFF), LV_STATE_DEFAULT);
+            }
   # Battery SoC sensor
   - platform: homeassistant
     id: battery_soc_sensor
