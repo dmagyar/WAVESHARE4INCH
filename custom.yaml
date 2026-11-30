@@ -2671,22 +2671,6 @@ light:
 #-------------------------------------------
 # Graphicsd and Fonts
 #-------------------------------------------
-online_image:
-  - id: cam_bg
-    url: !secret camera_snap_url
-    format: jpeg
-    type: RGB565
-    resize: 480x480
-    on_download_finished:
-      - lvgl.image.update:
-          id: cam_background
-          src: cam_bg
-      - component.update: my_display
-    on_error:
-      - logger.log:
-          level: ERROR
-          format: "Camera snapshot download failed"
-
 image:
   #- platform: file
   #  file: 'packages/WAVESHARE4INCH/display/images/back1.png'
@@ -2729,6 +2713,22 @@ image:
     resize: 200x200
     type: RGB565
     transparency: alpha_channel
+
+  - platform: online_image
+    id: cam_bg
+    url: !secret camera_snap_url
+    format: jpeg
+    type: RGB565
+    resize: 480x480
+    on_download_finished:
+      - lvgl.image.update:
+          id: cam_background
+          src: cam_bg
+      - component.update: my_display
+    on_error:
+      - logger.log:
+          level: ERROR
+          format: "Camera snapshot download failed"
 
 font:
   - file: "gfonts://Roboto"
