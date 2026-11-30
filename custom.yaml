@@ -451,10 +451,19 @@ lvgl:
                     # toggles switch.panasonic_heatpump_set_heatpump. Icons are
                     # roboto40 at the same 48px row pitch as the energy meters, so
                     # the three blocks read as one column.
+                    #
+                    # The x offsets look wrong but are not: this cell's left edge is
+                    # at page x 0, while the meters sit in an overlay that starts at
+                    # page x -5 with icons at -19 and values at 38, i.e. page x -24
+                    # and 33. So icons go to -24 and values to 33 here to land on the
+                    # same two page columns. LVGL clips children to their parent, but
+                    # the two parents' left edges are 5px apart and those 5px are
+                    # already off-screen, so both blocks get truncated by the screen
+                    # edge at x=0 and look the same.
                     - label:
                         id: hp_buffer_icon
                         align: top_left
-                        x: 4
+                        x: -24
                         y: 0
                         text: $thermometer
                         text_font: roboto40
@@ -462,7 +471,7 @@ lvgl:
                     - label:
                         id: hp_buffer_value
                         align: top_left
-                        x: 58
+                        x: 33
                         y: -4
                         text: "--- °C"
                         text_font: roboto40
@@ -470,7 +479,7 @@ lvgl:
                     - label:
                         id: hp_cop_icon
                         align: top_left
-                        x: 4
+                        x: -24
                         y: 48
                         text: $cop_icon
                         text_font: roboto40
@@ -478,7 +487,7 @@ lvgl:
                     - label:
                         id: hp_cop_value
                         align: top_left
-                        x: 58
+                        x: 33
                         y: 44
                         text: "--.-"
                         text_font: roboto40
@@ -486,7 +495,7 @@ lvgl:
                     - label:
                         id: hp_state_icon
                         align: top_left
-                        x: 4
+                        x: -24
                         y: 96
                         text: $heat_pump_icon
                         text_font: roboto40
@@ -494,7 +503,7 @@ lvgl:
                     - button:
                         id: hp_set_btn
                         align: top_left
-                        x: 58
+                        x: 33
                         y: 92
                         width: 130
                         height: 44
