@@ -9,16 +9,24 @@
 # native_temperature becomes temperature, native_templow becomes templow,
 # native_precipitation becomes precipitation. So a template must read the plain
 # names - native_precipitation is not in the response at all, and asking for it
-# throws, which is what "unavailable" on the rain sensors meant.
+# throws, which is what "unavailable" on a rain sensor meant back when one of
+# these templates asked for it.
 #
-# With the correct key and the correct forecast type the rain sensors still read
-# 0.0 mm, so the daily entries are not carrying millimetres the way these
-# templates assumed. Rather than guess a third time, the probe sensor at the
-# bottom of this file renders one raw forecast entry as JSON. It costs one
-# hourly service call that is already happening, and it can be read over the API
-# without calling a service:
-#     GET /api/states/sensor.buirdr_forecast_probe
-# Until that says otherwise, treat the rain figures below as suspect.
+# WHAT THE PAYLOAD ACTUALLY LOOKS LIKE. A temporary probe sensor rendered one
+# entry as JSON; reading that entity over GET /api/states needs no service call,
+# so it works against a read-only instance. Read on 2026-12-01, probe since
+# removed:
+#
+#   {"condition": "pouring", "datetime": "2026-12-02T00:00:00+01:00",
+#    "precipitation": 0.0, "precipitation_probability": 90,
+#    "temperature": 8.0, "templow": 6.0, "wind_bearing": 225, "wind_speed": 0.9}
+#
+# Two things follow. Daily entries come one per calendar day. And precipitation
+# is an accumulation this integration leaves at 0.0 even on an entry whose own
+# condition field says "pouring", so nothing that sums it can ever light the
+# panel's rain dots - the millimetre family that used to sit here is gone. The
+# live signal is precipitation_probability, a percentage of the day, which is
+# what the family at the bottom of this file exposes and what the dots read.
 #
 # supported_features: 1 is WeatherEntityFeature.FORECAST_DAILY - the flag set on
 # Home Assistant 2026.11 is FORECAST_DAILY/HOURLY/TWICE_DAILY = 1/2/4. It is not
@@ -48,17 +56,6 @@ template:
         response_variable: fc
     sensor:
 
-      - name: "Buirdr Rain Today"
-        unique_id: buirdr_rain_today
-        unit_of_measurement: "mm"
-        icon: mdi:weather-rainy
-        state: >-
-          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
-          {% set d0 = (now() + timedelta(days=0)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set d1 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ (day | map(attribute='precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
-
       - name: "Buirdr Temperature Max Today"
         unique_id: buirdr_temp_max_today
         unit_of_measurement: "°C"
@@ -80,17 +77,6 @@ template:
           {% set d1 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
-
-      - name: "Buirdr Rain Day 1"
-        unique_id: buirdr_rain_day_1
-        unit_of_measurement: "mm"
-        icon: mdi:weather-rainy
-        state: >-
-          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
-          {% set d0 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set d1 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ (day | map(attribute='precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Day 1"
         unique_id: buirdr_temp_max_day_1
@@ -114,17 +100,6 @@ template:
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
-      - name: "Buirdr Rain Day 2"
-        unique_id: buirdr_rain_day_2
-        unit_of_measurement: "mm"
-        icon: mdi:weather-rainy
-        state: >-
-          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
-          {% set d0 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set d1 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ (day | map(attribute='precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
-
       - name: "Buirdr Temperature Max Day 2"
         unique_id: buirdr_temp_max_day_2
         unit_of_measurement: "°C"
@@ -146,17 +121,6 @@ template:
           {% set d1 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
-
-      - name: "Buirdr Rain Day 3"
-        unique_id: buirdr_rain_day_3
-        unit_of_measurement: "mm"
-        icon: mdi:weather-rainy
-        state: >-
-          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
-          {% set d0 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set d1 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ (day | map(attribute='precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Day 3"
         unique_id: buirdr_temp_max_day_3
@@ -180,17 +144,6 @@ template:
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
-      - name: "Buirdr Rain Day 4"
-        unique_id: buirdr_rain_day_4
-        unit_of_measurement: "mm"
-        icon: mdi:weather-rainy
-        state: >-
-          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
-          {% set d0 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set d1 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ (day | map(attribute='precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
-
       - name: "Buirdr Temperature Max Day 4"
         unique_id: buirdr_temp_max_day_4
         unit_of_measurement: "°C"
@@ -212,17 +165,6 @@ template:
           {% set d1 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
-
-      - name: "Buirdr Rain Day 5"
-        unique_id: buirdr_rain_day_5
-        unit_of_measurement: "mm"
-        icon: mdi:weather-rainy
-        state: >-
-          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
-          {% set d0 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set d1 = (now() + timedelta(days=6)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ (day | map(attribute='precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Day 5"
         unique_id: buirdr_temp_max_day_5
@@ -246,23 +188,12 @@ template:
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
-      # What weather.get_forecasts actually serves, rendered from tomorrow's
-      # entry. Truncated to fit the 255-character limit on a template state.
-      - name: "Buirdr Forecast Probe"
-        unique_id: buirdr_forecast_probe
-        icon: mdi:code-json
-        state: >-
-          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
-          {% set d0 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
-          {% set day = f | selectattr('datetime', 'ge', d0) | list %}
-          {{ ((day | first | tojson)[:240]) if day | count else 'no entries' }}
-
-
-      # Rain chance, the fallback signal for the panel's dots. Buienradar builds
-      # this from RAIN_CHANCE (ATTR_FORECAST_PRECIPITATION_PROBABILITY), and it
-      # is a percentage of the day rather than an accumulation, so a day can be
-      # "certain to rain" while precipitation reads 0.0 mm. Used only if the
-      # millimetre family below stays empty - see buirdr_forecast_probe.
+      # Peak rain chance of the day, which drives the panel's rain dots (one
+      # dot per 20%, in custom.yaml). Buienradar builds it from RAIN_CHANCE /
+      # ATTR_FORECAST_PRECIPITATION_PROBABILITY - a percentage of the day, not an
+      # accumulation, which is why it moves while the integration's millimetres
+      # sit at 0.0. Max, not sum: adding daily peaks together would run past 100%
+      # for no meaning.
       - name: "Buirdr Rain Chance Today"
         unique_id: buirdr_rainprob_today
         unit_of_measurement: "%"
@@ -274,11 +205,12 @@ template:
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='precipitation_probability') | map('float', 0) | max) if day | count else 0 }}
 
-      # Rain chance, the fallback signal for the panel's dots. Buienradar builds
-      # this from RAIN_CHANCE (ATTR_FORECAST_PRECIPITATION_PROBABILITY), and it
-      # is a percentage of the day rather than an accumulation, so a day can be
-      # "certain to rain" while precipitation reads 0.0 mm. Used only if the
-      # millimetre family below stays empty - see buirdr_forecast_probe.
+      # Peak rain chance of the day, which drives the panel's rain dots (one
+      # dot per 20%, in custom.yaml). Buienradar builds it from RAIN_CHANCE /
+      # ATTR_FORECAST_PRECIPITATION_PROBABILITY - a percentage of the day, not an
+      # accumulation, which is why it moves while the integration's millimetres
+      # sit at 0.0. Max, not sum: adding daily peaks together would run past 100%
+      # for no meaning.
       - name: "Buirdr Rain Chance Day 1"
         unique_id: buirdr_rainprob_day_1
         unit_of_measurement: "%"
@@ -290,11 +222,12 @@ template:
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='precipitation_probability') | map('float', 0) | max) if day | count else 0 }}
 
-      # Rain chance, the fallback signal for the panel's dots. Buienradar builds
-      # this from RAIN_CHANCE (ATTR_FORECAST_PRECIPITATION_PROBABILITY), and it
-      # is a percentage of the day rather than an accumulation, so a day can be
-      # "certain to rain" while precipitation reads 0.0 mm. Used only if the
-      # millimetre family below stays empty - see buirdr_forecast_probe.
+      # Peak rain chance of the day, which drives the panel's rain dots (one
+      # dot per 20%, in custom.yaml). Buienradar builds it from RAIN_CHANCE /
+      # ATTR_FORECAST_PRECIPITATION_PROBABILITY - a percentage of the day, not an
+      # accumulation, which is why it moves while the integration's millimetres
+      # sit at 0.0. Max, not sum: adding daily peaks together would run past 100%
+      # for no meaning.
       - name: "Buirdr Rain Chance Day 2"
         unique_id: buirdr_rainprob_day_2
         unit_of_measurement: "%"
@@ -306,11 +239,12 @@ template:
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='precipitation_probability') | map('float', 0) | max) if day | count else 0 }}
 
-      # Rain chance, the fallback signal for the panel's dots. Buienradar builds
-      # this from RAIN_CHANCE (ATTR_FORECAST_PRECIPITATION_PROBABILITY), and it
-      # is a percentage of the day rather than an accumulation, so a day can be
-      # "certain to rain" while precipitation reads 0.0 mm. Used only if the
-      # millimetre family below stays empty - see buirdr_forecast_probe.
+      # Peak rain chance of the day, which drives the panel's rain dots (one
+      # dot per 20%, in custom.yaml). Buienradar builds it from RAIN_CHANCE /
+      # ATTR_FORECAST_PRECIPITATION_PROBABILITY - a percentage of the day, not an
+      # accumulation, which is why it moves while the integration's millimetres
+      # sit at 0.0. Max, not sum: adding daily peaks together would run past 100%
+      # for no meaning.
       - name: "Buirdr Rain Chance Day 3"
         unique_id: buirdr_rainprob_day_3
         unit_of_measurement: "%"
@@ -322,11 +256,12 @@ template:
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='precipitation_probability') | map('float', 0) | max) if day | count else 0 }}
 
-      # Rain chance, the fallback signal for the panel's dots. Buienradar builds
-      # this from RAIN_CHANCE (ATTR_FORECAST_PRECIPITATION_PROBABILITY), and it
-      # is a percentage of the day rather than an accumulation, so a day can be
-      # "certain to rain" while precipitation reads 0.0 mm. Used only if the
-      # millimetre family below stays empty - see buirdr_forecast_probe.
+      # Peak rain chance of the day, which drives the panel's rain dots (one
+      # dot per 20%, in custom.yaml). Buienradar builds it from RAIN_CHANCE /
+      # ATTR_FORECAST_PRECIPITATION_PROBABILITY - a percentage of the day, not an
+      # accumulation, which is why it moves while the integration's millimetres
+      # sit at 0.0. Max, not sum: adding daily peaks together would run past 100%
+      # for no meaning.
       - name: "Buirdr Rain Chance Day 4"
         unique_id: buirdr_rainprob_day_4
         unit_of_measurement: "%"
@@ -338,11 +273,12 @@ template:
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
           {{ (day | map(attribute='precipitation_probability') | map('float', 0) | max) if day | count else 0 }}
 
-      # Rain chance, the fallback signal for the panel's dots. Buienradar builds
-      # this from RAIN_CHANCE (ATTR_FORECAST_PRECIPITATION_PROBABILITY), and it
-      # is a percentage of the day rather than an accumulation, so a day can be
-      # "certain to rain" while precipitation reads 0.0 mm. Used only if the
-      # millimetre family below stays empty - see buirdr_forecast_probe.
+      # Peak rain chance of the day, which drives the panel's rain dots (one
+      # dot per 20%, in custom.yaml). Buienradar builds it from RAIN_CHANCE /
+      # ATTR_FORECAST_PRECIPITATION_PROBABILITY - a percentage of the day, not an
+      # accumulation, which is why it moves while the integration's millimetres
+      # sit at 0.0. Max, not sum: adding daily peaks together would run past 100%
+      # for no meaning.
       - name: "Buirdr Rain Chance Day 5"
         unique_id: buirdr_rainprob_day_5
         unit_of_measurement: "%"
