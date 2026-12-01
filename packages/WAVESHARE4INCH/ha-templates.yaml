@@ -3,21 +3,37 @@
 #
 # Buienradar forecast helpers for the ESPHome display.
 #
-# WHY THIS FILE ASKED FOR THE WRONG FORECAST
-# weather.buienradar advertises supported_features: 1, i.e. twice_daily ONLY -
-# no hourly, and no daily. Asking weather.get_forecasts for type: daily returns
-# an empty response, so every state template below used to fall through its
-# "| float(0)" and read 0.0 mm forever. That is why the rain dots on the panel
-# stayed grey: the dots were drawing exactly what Home Assistant reported.
+# TWO THINGS THAT MADE THE RAIN READ 0.0 mm FOREVER
 #
-# A twice_daily forecast is two entries per day (day + night), so a day is now
-# assembled by selecting the entries whose datetime falls inside that calendar
-# day, then summing precipitation and taking the temperature extremes. Entries
-# carry "datetime" like 2026-12-01T06:00:00+01:00, so comparing the leading
-# "YYYY-MM-DDT" part as text is enough to bucket them.
+# 1. The wrong forecast type. weather.buienradar reports
+#    supported_features: 1, and on Home Assistant 2026.11 that flag set is
+#    WeatherEntityFeature: FORECAST_DAILY=1, FORECAST_HOURLY=2,
+#    FORECAST_TWICE_DAILY=4 (homeassistant/components/weather/const.py). So 1
+#    means DAILY - the integration implements async_forecast_daily and nothing
+#    else. It is not the old display-feature mask, where 1 meant TEMP, which is
+#    what an earlier revision of this file assumed when it switched to
+#    twice_daily. twice_daily still answers, because the base entity synthesises
+#    it, but it covers fewer days than daily does.
 #
-# Coverage note: twice_daily only reaches a few days out, so the last forecast
-# column can legitimately land on 0 with no entries to aggregate.
+# 2. The wrong key. Buienradar builds its entries with native_* names
+#    (ATTR_FORECAST_NATIVE_PRECIPITATION = "native_precipitation"), and Home
+#    Assistant only derives a plain display-unit key for fields that have a
+#    conversion. In weather/entity.py precipitation is the one field whose
+#    conversion is None, so a served entry carries native_precipitation and no
+#    precipitation key at all. Summing "precipitation" over entries that do not
+#    have it is 0.0 for every day, while temperature and templow come through
+#    untouched - which is exactly the pattern on the box: real daily highs and
+#    lows, rain flat at zero. The integration sets its native precipitation unit
+#    to millimetres, so native_precipitation is already the millimetre figure.
+#
+# A day is still assembled by selecting the entries whose datetime falls inside
+# that calendar day, which keeps these templates correct whatever type is asked
+# for, and cheap to read: entries carry "datetime" like
+# 2026-12-01T06:00:00+01:00, so comparing the leading "YYYY-MM-DDT" as text
+# buckets them.
+#
+# Coverage note: Buienradar reaches five days out, so the last column can
+# legitimately land on 0 with no entries to aggregate.
 
 template:
   - trigger:
@@ -28,7 +44,7 @@ template:
     action:
       - action: weather.get_forecasts
         data:
-          type: twice_daily
+          type: daily
         target:
           entity_id: weather.buienradar
         response_variable: fc
@@ -43,7 +59,7 @@ template:
           {% set d0 = (now() + timedelta(days=0)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set d1 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
+          {{ (day | map(attribute='native_precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Today"
         unique_id: buirdr_temp_max_today
@@ -76,7 +92,7 @@ template:
           {% set d0 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set d1 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
+          {{ (day | map(attribute='native_precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Day 1"
         unique_id: buirdr_temp_max_day_1
@@ -109,7 +125,7 @@ template:
           {% set d0 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set d1 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
+          {{ (day | map(attribute='native_precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Day 2"
         unique_id: buirdr_temp_max_day_2
@@ -142,7 +158,7 @@ template:
           {% set d0 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set d1 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
+          {{ (day | map(attribute='native_precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Day 3"
         unique_id: buirdr_temp_max_day_3
@@ -175,7 +191,7 @@ template:
           {% set d0 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set d1 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
+          {{ (day | map(attribute='native_precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Day 4"
         unique_id: buirdr_temp_max_day_4
@@ -208,7 +224,7 @@ template:
           {% set d0 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set d1 = (now() + timedelta(days=6)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
           {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
-          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
+          {{ (day | map(attribute='native_precipitation') | map('float', 0) | sum | round(1)) if day | count else 0 }}
 
       - name: "Buirdr Temperature Max Day 5"
         unique_id: buirdr_temp_max_day_5
