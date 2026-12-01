@@ -433,15 +433,20 @@ sensor:
             }
 
   # --- FORECAST RAIN SENSORS ---
-  # Today's rain (from buienradar forecast template sensor)
+  # Rain chance, not rainfall: Buienradar's daily forecast entries carry
+  # precipitation: 0.0 even on an entry whose own condition field says "pouring",
+  # so the dots read precipitation_probability instead. One dot per 20%, rounded
+  # up, so a 90% day fills the column and a dry day shows none. See
+  # packages/WAVESHARE4INCH/ha-templates.yaml for the buirdr sensors.
+  # Today's rain chance.
   - platform: homeassistant
     id: rain_today_sensor
-    entity_id: sensor.buirdr_rain_today
+    entity_id: sensor.buirdr_rain_chance_today
     on_value:
       then:
         - lambda: |-
             float rain = id(rain_today_sensor).state;
-            int dots = (int)(rain / 2.0);
+            int dots = (int)((rain + 19.0) / 20.0);  // ceil(pct / 20)
             if (dots > 5) dots = 5;
             lv_obj_set_style_bg_color(id(rain_dot_today_1), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
             lv_obj_set_style_bg_color(id(rain_dot_today_2), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
@@ -451,12 +456,12 @@ sensor:
 
   - platform: homeassistant
     id: forecast_rain_1_sensor
-    entity_id: sensor.buirdr_rain_day_1
+    entity_id: sensor.buirdr_rain_chance_day_1
     on_value:
       then:
         - lambda: |-
             float rain = id(forecast_rain_1_sensor).state;
-            int dots = (int)(rain / 2.0);
+            int dots = (int)((rain + 19.0) / 20.0);  // ceil(pct / 20)
             if (dots > 5) dots = 5;
             lv_obj_set_style_bg_color(id(rain_dot_1_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
             lv_obj_set_style_bg_color(id(rain_dot_1_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
@@ -466,12 +471,12 @@ sensor:
 
   - platform: homeassistant
     id: forecast_rain_2_sensor
-    entity_id: sensor.buirdr_rain_day_2
+    entity_id: sensor.buirdr_rain_chance_day_2
     on_value:
       then:
         - lambda: |-
             float rain = id(forecast_rain_2_sensor).state;
-            int dots = (int)(rain / 2.0);
+            int dots = (int)((rain + 19.0) / 20.0);  // ceil(pct / 20)
             if (dots > 5) dots = 5;
             lv_obj_set_style_bg_color(id(rain_dot_2_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
             lv_obj_set_style_bg_color(id(rain_dot_2_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
@@ -481,12 +486,12 @@ sensor:
 
   - platform: homeassistant
     id: forecast_rain_3_sensor
-    entity_id: sensor.buirdr_rain_day_3
+    entity_id: sensor.buirdr_rain_chance_day_3
     on_value:
       then:
         - lambda: |-
             float rain = id(forecast_rain_3_sensor).state;
-            int dots = (int)(rain / 2.0);
+            int dots = (int)((rain + 19.0) / 20.0);  // ceil(pct / 20)
             if (dots > 5) dots = 5;
             lv_obj_set_style_bg_color(id(rain_dot_3_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
             lv_obj_set_style_bg_color(id(rain_dot_3_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
@@ -496,12 +501,12 @@ sensor:
 
   - platform: homeassistant
     id: forecast_rain_4_sensor
-    entity_id: sensor.buirdr_rain_day_4
+    entity_id: sensor.buirdr_rain_chance_day_4
     on_value:
       then:
         - lambda: |-
             float rain = id(forecast_rain_4_sensor).state;
-            int dots = (int)(rain / 2.0);
+            int dots = (int)((rain + 19.0) / 20.0);  // ceil(pct / 20)
             if (dots > 5) dots = 5;
             lv_obj_set_style_bg_color(id(rain_dot_4_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
             lv_obj_set_style_bg_color(id(rain_dot_4_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
@@ -511,12 +516,12 @@ sensor:
 
   - platform: homeassistant
     id: forecast_rain_5_sensor
-    entity_id: sensor.buirdr_rain_day_5
+    entity_id: sensor.buirdr_rain_chance_day_5
     on_value:
       then:
         - lambda: |-
             float rain = id(forecast_rain_5_sensor).state;
-            int dots = (int)(rain / 2.0);
+            int dots = (int)((rain + 19.0) / 20.0);  // ceil(pct / 20)
             if (dots > 5) dots = 5;
             lv_obj_set_style_bg_color(id(rain_dot_5_5), dots >= 1 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
             lv_obj_set_style_bg_color(id(rain_dot_5_4), dots >= 2 ? lv_color_hex(0x6699FF) : lv_color_hex(0x333333), LV_STATE_DEFAULT);
