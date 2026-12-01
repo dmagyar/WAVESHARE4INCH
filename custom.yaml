@@ -475,7 +475,7 @@ lvgl:
             width: 240
             height: 230
             align: top_left
-            x: -5
+            x: -3
             y: -5
             bg_opa: TRANSP
             border_opa: TRANSP
@@ -581,15 +581,17 @@ lvgl:
         # 5-day forecast - compact horizontal layout at very bottom
         # Heat pump: buffer temperature, heating CoP, the electricity tariff and
         # a running/idle arrow. Deliberately not a grid cell: this is a page child
-        # carrying the energy overlay's exact geometry (x -5, icons at -19, values
-        # at 38, small arrow at 190), which is the only way to land on the same two
-        # page columns as the meters above. Inside a grid cell the same offsets
-        # came out to the right, because the cell is inset by the grid's padding.
+        # carrying the energy overlay's exact geometry (x -3, icons at -19, values
+        # at 38), the only way to land on the same two page columns as the meters -
+        # inside a grid cell the same offsets land 5px right, because a cell is
+        # inset by the grid's own padding. Both overlays sit at x -3 rather than
+        # the -5 the packages tree uses: at -5 the 40px icons lost their left edge
+        # past the screen edge.
         - obj:
             width: 240
             height: 175
             align: top_left
-            x: -5
+            x: -3
             y: 175
             bg_opa: TRANSP
             border_opa: TRANSP
@@ -649,12 +651,12 @@ lvgl:
                   text_color: 0xFFFFFF
               # Running or idle: up arrow while the set switch is on, so the
               # buffer is heading up; down arrow when it is off and cooling.
-              # roboto24 like the battery current arrow, parked at the right of
-              # the block where a wide tariff value cannot reach it.
+              # roboto24 like the battery current arrow, sitting just right of the
+              # buffer temperature so it reads as belonging to that row.
               - label:
                   id: hp_state_arrow
                   align: top_left
-                  x: 190
+                  x: 155
                   y: 0
                   text: $arrow_down_bold
                   text_font: roboto24
@@ -696,13 +698,6 @@ lvgl:
                         text: "--°"
                         text_font: roboto24
                         text_color: 0xFFFFFF
-                    - label:
-                        id: forecast_rain_1
-                        align: top_mid
-                        y: 75
-                        text: "0mm"
-                        text_font: caption
-                        text_color: 0x6699FF
                     - label:
                         id: forecast_day_1
                         align: bottom_mid
@@ -791,13 +786,6 @@ lvgl:
                         text_font: roboto24
                         text_color: 0xFFFFFF
                     - label:
-                        id: forecast_rain_2
-                        align: top_mid
-                        y: 75
-                        text: "0mm"
-                        text_font: caption
-                        text_color: 0x6699FF
-                    - label:
                         id: forecast_day_2
                         align: bottom_mid
                         y: 0
@@ -884,13 +872,6 @@ lvgl:
                         text: "--°"
                         text_font: roboto24
                         text_color: 0xFFFFFF
-                    - label:
-                        id: forecast_rain_3
-                        align: top_mid
-                        y: 75
-                        text: "0mm"
-                        text_font: caption
-                        text_color: 0x6699FF
                     - label:
                         id: forecast_day_3
                         align: bottom_mid
@@ -979,13 +960,6 @@ lvgl:
                         text_font: roboto24
                         text_color: 0xFFFFFF
                     - label:
-                        id: forecast_rain_4
-                        align: top_mid
-                        y: 75
-                        text: "0mm"
-                        text_font: caption
-                        text_color: 0x6699FF
-                    - label:
                         id: forecast_day_4
                         align: bottom_mid
                         y: 0
@@ -1072,13 +1046,6 @@ lvgl:
                         text: "--°"
                         text_font: roboto24
                         text_color: 0xFFFFFF
-                    - label:
-                        id: forecast_rain_5
-                        align: top_mid
-                        y: 75
-                        text: "0mm"
-                        text_font: caption
-                        text_color: 0x6699FF
                     - label:
                         id: forecast_day_5
                         align: bottom_mid
@@ -2841,11 +2808,6 @@ text_sensor:
     entity_id: sensor.buirdr_rain_day_1
     on_value:
       then:
-        - lvgl.label.update:
-            id: forecast_rain_1
-            text:
-              format: "%smm"
-              args: ["id(forecast_rain_1_val).state.c_str()"]
         # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
         # millimetres come back as a string.
         # sensor.buirdr_rain_day_N, not sensor.maximum_rain_Nd: the latter is
@@ -2902,11 +2864,6 @@ text_sensor:
     entity_id: sensor.buirdr_rain_day_2
     on_value:
       then:
-        - lvgl.label.update:
-            id: forecast_rain_2
-            text:
-              format: "%smm"
-              args: ["id(forecast_rain_2_val).state.c_str()"]
         # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
         # millimetres come back as a string.
         - lambda: |-
@@ -2960,11 +2917,6 @@ text_sensor:
     entity_id: sensor.buirdr_rain_day_3
     on_value:
       then:
-        - lvgl.label.update:
-            id: forecast_rain_3
-            text:
-              format: "%smm"
-              args: ["id(forecast_rain_3_val).state.c_str()"]
         # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
         # millimetres come back as a string.
         - lambda: |-
@@ -3018,11 +2970,6 @@ text_sensor:
     entity_id: sensor.buirdr_rain_day_4
     on_value:
       then:
-        - lvgl.label.update:
-            id: forecast_rain_4
-            text:
-              format: "%smm"
-              args: ["id(forecast_rain_4_val).state.c_str()"]
         # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
         # millimetres come back as a string.
         - lambda: |-
@@ -3076,11 +3023,6 @@ text_sensor:
     entity_id: sensor.buirdr_rain_day_5
     on_value:
       then:
-        - lvgl.label.update:
-            id: forecast_rain_5
-            text:
-              format: "%smm"
-              args: ["id(forecast_rain_5_val).state.c_str()"]
         # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
         # millimetres come back as a string.
         - lambda: |-
