@@ -62,8 +62,8 @@ substitutions:
   arrow_up_bold: "\U000F005E"
   arrow_down_bold: "\U000F0046"
   water_heater_icon: "\U000F1A85"
-  heat_pump_icon: "\U000F1A43"
   cop_icon: "\U000F029A"
+  euro_icon: "\U000F01AD"  # mdi-currency-eur
 
 esphome:
   name: dm-office-display
@@ -437,87 +437,6 @@ lvgl:
                         text_font: roboto40
                         text_color: 0xFFFFFF
 
-              # Bottom-left quadrant - heat pump
-              - obj:
-                  grid_cell_column_pos: 0
-                  grid_cell_row_pos: 1
-                  grid_cell_x_align: STRETCH
-                  grid_cell_y_align: STRETCH
-                  bg_opa: TRANSP
-                  border_opa: TRANSP
-                  scrollbar_mode: "OFF"
-                  widgets:
-                    # Heat pump: buffer temperature, heating CoP and a tile that
-                    # toggles switch.panasonic_heatpump_set_heatpump. Icons are
-                    # roboto40 at the same 48px row pitch as the energy meters, so
-                    # the three blocks read as one column.
-                    #
-                    # The x offsets look wrong but are not: this cell's left edge is
-                    # at page x 0, while the meters sit in an overlay that starts at
-                    # page x -5 with icons at -19 and values at 38, i.e. page x -24
-                    # and 33. So icons go to -24 and values to 33 here to land on the
-                    # same two page columns. LVGL clips children to their parent, but
-                    # the two parents' left edges are 5px apart and those 5px are
-                    # already off-screen, so both blocks get truncated by the screen
-                    # edge at x=0 and look the same.
-                    - label:
-                        id: hp_buffer_icon
-                        align: top_left
-                        x: -24
-                        y: 0
-                        text: $thermometer
-                        text_font: roboto40
-                        text_color: 0xFFA500
-                    - label:
-                        id: hp_buffer_value
-                        align: top_left
-                        x: 33
-                        y: -4
-                        text: "--- °C"
-                        text_font: roboto40
-                        text_color: 0xFFFFFF
-                    - label:
-                        id: hp_cop_icon
-                        align: top_left
-                        x: -24
-                        y: 48
-                        text: $cop_icon
-                        text_font: roboto40
-                        text_color: 0xFFA500
-                    - label:
-                        id: hp_cop_value
-                        align: top_left
-                        x: 33
-                        y: 44
-                        text: "--.-"
-                        text_font: roboto40
-                        text_color: 0xFFFFFF
-                    - label:
-                        id: hp_state_icon
-                        align: top_left
-                        x: -24
-                        y: 96
-                        text: $heat_pump_icon
-                        text_font: roboto40
-                        text_color: 0x888888
-                    - button:
-                        id: hp_set_btn
-                        align: top_left
-                        x: 33
-                        y: 92
-                        width: 130
-                        height: 44
-                        bg_color: 0x444444
-                        radius: 10
-                        on_click:
-                          - switch.toggle: hp_set_switch
-                        widgets:
-                          - label:
-                              id: hp_set_label
-                              align: CENTER
-                              text: "HP: --"
-                              text_font: roboto24
-                              text_color: 0x888888
               # Bottom-right quadrant - hot water
               - obj:
                   grid_cell_column_pos: 1
@@ -528,24 +447,25 @@ lvgl:
                   border_opa: TRANSP
                   scrollbar_mode: "OFF"
                   widgets:
-                    # Hot water temperature, same reading as the modular tree but at
-                    # roboto24: at 40px the pair overflowed this quadrant. Left-aligned
-                    # so it lines up with the heat pump rows in the cell beside it.
+                    # Hot water temperature, same reading as the modular tree, and at
+                    # roboto40 like every other row. The value starts at x 52 because
+                    # the 40px icon needs its 40px: at x 42 they overlapped, which is
+                    # what made the 40px version look like it did not fit.
                     - label:
                         id: water_heater_icon
                         align: top_left
                         x: 6
-                        y: 8
+                        y: 0
                         text: $water_heater_icon
-                        text_font: roboto24
+                        text_font: roboto40
                         text_color: 0x66CCFF
                     - label:
                         id: water_heater_value
                         align: top_left
-                        x: 42
-                        y: 6
+                        x: 52
+                        y: -4
                         text: "--- °C"
-                        text_font: roboto24
+                        text_font: roboto40
                         text_color: 0xFFFFFF
 
         # Energy meters: grid, home, solar, battery SoC and charge direction.
@@ -659,6 +579,87 @@ lvgl:
             hidden: true
 
         # 5-day forecast - compact horizontal layout at very bottom
+        # Heat pump: buffer temperature, heating CoP, the electricity tariff and
+        # a running/idle arrow. Deliberately not a grid cell: this is a page child
+        # carrying the energy overlay's exact geometry (x -5, icons at -19, values
+        # at 38, small arrow at 190), which is the only way to land on the same two
+        # page columns as the meters above. Inside a grid cell the same offsets
+        # came out to the right, because the cell is inset by the grid's padding.
+        - obj:
+            width: 240
+            height: 175
+            align: top_left
+            x: -5
+            y: 175
+            bg_opa: TRANSP
+            border_opa: TRANSP
+            scrollbar_mode: "OFF"
+            widgets:
+              # Buffer temperature
+              - label:
+                  id: hp_buffer_icon
+                  align: top_left
+                  x: -19
+                  y: 0
+                  text: $thermometer
+                  text_font: roboto40
+                  text_color: 0xFFA500
+              - label:
+                  id: hp_buffer_value
+                  align: top_left
+                  x: 38
+                  y: -4
+                  text: "--- °C"
+                  text_font: roboto40
+                  text_color: 0xFFFFFF
+              # Heating CoP
+              - label:
+                  id: hp_cop_icon
+                  align: top_left
+                  x: -19
+                  y: 48
+                  text: $cop_icon
+                  text_font: roboto40
+                  text_color: 0xFFA500
+              - label:
+                  id: hp_cop_value
+                  align: top_left
+                  x: 38
+                  y: 44
+                  text: "--.-"
+                  text_font: roboto40
+                  text_color: 0xFFFFFF
+              # Electricity tariff in cents/kWh. The euro icon is the traffic
+              # light: green under 20c, orange under 50c, red from there.
+              - label:
+                  id: tariff_icon
+                  align: top_left
+                  x: -19
+                  y: 96
+                  text: $euro_icon
+                  text_font: roboto40
+                  text_color: 0xFFA500
+              - label:
+                  id: tariff_value
+                  align: top_left
+                  x: 38
+                  y: 92
+                  text: "--.-"
+                  text_font: roboto40
+                  text_color: 0xFFFFFF
+              # Running or idle: up arrow while the set switch is on, so the
+              # buffer is heading up; down arrow when it is off and cooling.
+              # roboto24 like the battery current arrow, parked at the right of
+              # the block where a wide tariff value cannot reach it.
+              - label:
+                  id: hp_state_arrow
+                  align: top_left
+                  x: 190
+                  y: 0
+                  text: $arrow_down_bold
+                  text_font: roboto24
+                  text_color: 0xFF0000
+
         - obj:
             width: 480
             height: 130
@@ -2488,6 +2489,22 @@ sensor:
               format: "$thermometer %.1f °C"
               args: ["id(temp_sensor_living_room).state"]
 
+  # Current electricity tariff. Zonneplan publishes euros per kWh (0.4327...),
+  # so the panel shows the same number times 100: 43.3 cents. The euro icon
+  # carries the judgement, not the number.
+  - platform: homeassistant
+    id: tariff_sensor
+    entity_id: sensor.zonneplan_current_electricity_tariff
+    on_value:
+      then:
+        - lambda: |-
+            char buf[16];
+            float cents = id(tariff_sensor).state * 100.0;
+            snprintf(buf, sizeof(buf), "%.1f", cents);
+            lv_label_set_text(id(tariff_value), buf);
+            uint32_t c = cents < 20.0 ? 0x00FF00 : (cents < 50.0 ? 0xFFA500 : 0xFF0000);
+            lv_obj_set_style_text_color(id(tariff_icon), lv_color_hex(c), LV_STATE_DEFAULT);
+
 text_sensor:
   - platform: homeassistant
     name: "RGBW Color"
@@ -2821,7 +2838,7 @@ text_sensor:
   # Forecast Day 1 - Rain
   - platform: homeassistant
     id: forecast_rain_1_val
-    entity_id: sensor.maximum_rain_1d
+    entity_id: sensor.buirdr_rain_day_1
     on_value:
       then:
         - lvgl.label.update:
@@ -2831,6 +2848,9 @@ text_sensor:
               args: ["id(forecast_rain_1_val).state.c_str()"]
         # One dot per 2mm, capped at 5. The sensor is proxied as text, so the
         # millimetres come back as a string.
+        # sensor.buirdr_rain_day_N, not sensor.maximum_rain_Nd: the latter is
+        # pinned at 0.0 mm, and was the reason every dot stayed grey. The
+        # buirdr family is generated by packages/WAVESHARE4INCH/ha-templates.yaml.
         - lambda: |-
             int dots = (int)(atof(id(forecast_rain_1_val).state.c_str()) / 2.0);
             if (dots > 5) dots = 5;
@@ -2879,7 +2899,7 @@ text_sensor:
   # Forecast Day 2 - Rain
   - platform: homeassistant
     id: forecast_rain_2_val
-    entity_id: sensor.maximum_rain_2d
+    entity_id: sensor.buirdr_rain_day_2
     on_value:
       then:
         - lvgl.label.update:
@@ -2937,7 +2957,7 @@ text_sensor:
   # Forecast Day 3 - Rain
   - platform: homeassistant
     id: forecast_rain_3_val
-    entity_id: sensor.maximum_rain_3d
+    entity_id: sensor.buirdr_rain_day_3
     on_value:
       then:
         - lvgl.label.update:
@@ -2995,7 +3015,7 @@ text_sensor:
   # Forecast Day 4 - Rain
   - platform: homeassistant
     id: forecast_rain_4_val
-    entity_id: sensor.maximum_rain_4d
+    entity_id: sensor.buirdr_rain_day_4
     on_value:
       then:
         - lvgl.label.update:
@@ -3053,7 +3073,7 @@ text_sensor:
   # Forecast Day 5 - Rain
   - platform: homeassistant
     id: forecast_rain_5_val
-    entity_id: sensor.maximum_rain_5d
+    entity_id: sensor.buirdr_rain_day_5
     on_value:
       then:
         - lvgl.label.update:
@@ -3372,20 +3392,18 @@ switch:
   - platform: homeassistant
     id: hp_set_switch
     entity_id: switch.panasonic_heatpump_set_heatpump
+    # No trigger_on_initial_state here: this platform subscribes in setup() and
+    # publish_state() runs as soon as Home Assistant answers, so the arrow is
+    # painted at connect without help. Glyph and colour in one lambda, the same
+    # idiom the battery current arrow uses.
     on_turn_on:
-      - lvgl.label.update:
-          id: hp_set_label
-          text: "HP ON"
       - lambda: |-
-          lv_obj_set_style_text_color(id(hp_set_label), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
-          lv_obj_set_style_text_color(id(hp_state_icon), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
+          lv_label_set_text(id(hp_state_arrow), "$arrow_up_bold");
+          lv_obj_set_style_text_color(id(hp_state_arrow), lv_color_hex(0x00FF00), LV_STATE_DEFAULT);
     on_turn_off:
-      - lvgl.label.update:
-          id: hp_set_label
-          text: "HP OFF"
       - lambda: |-
-          lv_obj_set_style_text_color(id(hp_set_label), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
-          lv_obj_set_style_text_color(id(hp_state_icon), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
+          lv_label_set_text(id(hp_state_arrow), "$arrow_down_bold");
+          lv_obj_set_style_text_color(id(hp_state_arrow), lv_color_hex(0xFF0000), LV_STATE_DEFAULT);
 
 #-------------------------------------------
 # Internal outputs
@@ -3507,7 +3525,6 @@ font:
             $visibility_icon,
             $arrow_up_bold,
             $arrow_down_bold,
-            $water_heater_icon,
           ]
 
   - file: "gfonts://Roboto"
@@ -3608,7 +3625,8 @@ font:
             $battery_20,
             $thermometer,
             $cop_icon,
-            $heat_pump_icon,
+            $euro_icon,
+            $water_heater_icon,
           ]
 
   - file: "gfonts://Roboto"
