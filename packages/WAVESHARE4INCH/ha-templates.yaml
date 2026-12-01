@@ -1,141 +1,240 @@
 # Home Assistant Template Sensors for ESP32 Weather Display
-# Place this file in your Home Assistant packages folder
-# Example: /config/packages/buienradar_display.yaml
-
-# These sensors extract weather forecast data from the Buienradar integration
-# and make it available for the ESPHome display
+# Deployed on the live box as /config/packages/4inchdisplay.yaml
+#
+# Buienradar forecast helpers for the ESPHome display.
+#
+# WHY THIS FILE ASKED FOR THE WRONG FORECAST
+# weather.buienradar advertises supported_features: 1, i.e. twice_daily ONLY -
+# no hourly, and no daily. Asking weather.get_forecasts for type: daily returns
+# an empty response, so every state template below used to fall through its
+# "| float(0)" and read 0.0 mm forever. That is why the rain dots on the panel
+# stayed grey: the dots were drawing exactly what Home Assistant reported.
+#
+# A twice_daily forecast is two entries per day (day + night), so a day is now
+# assembled by selecting the entries whose datetime falls inside that calendar
+# day, then summing precipitation and taking the temperature extremes. Entries
+# carry "datetime" like 2026-12-01T06:00:00+01:00, so comparing the leading
+# "YYYY-MM-DDT" part as text is enough to bucket them.
+#
+# Coverage note: twice_daily only reaches a few days out, so the last forecast
+# column can legitimately land on 0 with no entries to aggregate.
 
 template:
   - trigger:
       - platform: time_pattern
-        hours: "/1" # Update every hour
+        hours: "/1"  # hourly
       - platform: homeassistant
         event: start
     action:
       - action: weather.get_forecasts
         data:
-          type: daily
+          type: twice_daily
         target:
           entity_id: weather.buienradar
-        response_variable: daily_forecast
+        response_variable: fc
     sensor:
-      # Today's forecast
+
       - name: "Buirdr Rain Today"
         unique_id: buirdr_rain_today
         unit_of_measurement: "mm"
-        state: "{{ daily_forecast['weather.buienradar'].forecast[0].precipitation | float(0) }}"
         icon: mdi:weather-rainy
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=0)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
 
       - name: "Buirdr Temperature Max Today"
         unique_id: buirdr_temp_max_today
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[0].temperature | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=0)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='temperature') | map('float', 0) | max) if day | count else 0 }}
 
       - name: "Buirdr Temperature Min Today"
         unique_id: buirdr_temp_min_today
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[0].templow | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=0)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
-      # Day 1 (Tomorrow)
       - name: "Buirdr Rain Day 1"
         unique_id: buirdr_rain_day_1
         unit_of_measurement: "mm"
-        state: "{{ daily_forecast['weather.buienradar'].forecast[1].precipitation | float(0) }}"
         icon: mdi:weather-rainy
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
 
       - name: "Buirdr Temperature Max Day 1"
         unique_id: buirdr_temp_max_day_1
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[1].temperature | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='temperature') | map('float', 0) | max) if day | count else 0 }}
 
       - name: "Buirdr Temperature Min Day 1"
         unique_id: buirdr_temp_min_day_1
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[1].templow | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=1)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
-      # Day 2
       - name: "Buirdr Rain Day 2"
         unique_id: buirdr_rain_day_2
         unit_of_measurement: "mm"
-        state: "{{ daily_forecast['weather.buienradar'].forecast[2].precipitation | float(0) }}"
         icon: mdi:weather-rainy
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
 
       - name: "Buirdr Temperature Max Day 2"
         unique_id: buirdr_temp_max_day_2
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[2].temperature | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='temperature') | map('float', 0) | max) if day | count else 0 }}
 
       - name: "Buirdr Temperature Min Day 2"
         unique_id: buirdr_temp_min_day_2
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[2].templow | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=2)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
-      # Day 3
       - name: "Buirdr Rain Day 3"
         unique_id: buirdr_rain_day_3
         unit_of_measurement: "mm"
-        state: "{{ daily_forecast['weather.buienradar'].forecast[3].precipitation | float(0) }}"
         icon: mdi:weather-rainy
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
 
       - name: "Buirdr Temperature Max Day 3"
         unique_id: buirdr_temp_max_day_3
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[3].temperature | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='temperature') | map('float', 0) | max) if day | count else 0 }}
 
       - name: "Buirdr Temperature Min Day 3"
         unique_id: buirdr_temp_min_day_3
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[3].templow | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=3)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
-      # Day 4
       - name: "Buirdr Rain Day 4"
         unique_id: buirdr_rain_day_4
         unit_of_measurement: "mm"
-        state: "{{ daily_forecast['weather.buienradar'].forecast[4].precipitation | float(0) }}"
         icon: mdi:weather-rainy
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
 
       - name: "Buirdr Temperature Max Day 4"
         unique_id: buirdr_temp_max_day_4
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[4].temperature | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='temperature') | map('float', 0) | max) if day | count else 0 }}
 
       - name: "Buirdr Temperature Min Day 4"
         unique_id: buirdr_temp_min_day_4
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[4].templow | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=4)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
-      # Day 5
       - name: "Buirdr Rain Day 5"
         unique_id: buirdr_rain_day_5
         unit_of_measurement: "mm"
-        state: "{{ daily_forecast['weather.buienradar'].forecast[5].precipitation | float(0) }}"
         icon: mdi:weather-rainy
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=6)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ day | map(attribute='precipitation') | map('float', 0) | sum | round(1) }}
 
       - name: "Buirdr Temperature Max Day 5"
         unique_id: buirdr_temp_max_day_5
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[5].temperature | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=6)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='temperature') | map('float', 0) | max) if day | count else 0 }}
 
       - name: "Buirdr Temperature Min Day 5"
         unique_id: buirdr_temp_min_day_5
         unit_of_measurement: "°C"
         device_class: temperature
-        state: "{{ daily_forecast['weather.buienradar'].forecast[5].templow | float(0) }}"
+        state: >-
+          {% set f = fc.get('weather.buienradar', {}).get('forecast', []) if fc is defined else [] %}
+          {% set d0 = (now() + timedelta(days=5)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set d1 = (now() + timedelta(days=6)).strftime('%Y-%m-%d') ~ 'T00:00:00' %}
+          {% set day = f | selectattr('datetime', 'ge', d0) | selectattr('datetime', 'lt', d1) | list %}
+          {{ (day | map(attribute='templow') | map('float', 0) | min) if day | count else 0 }}
 
   # Additional helper sensors for display
   - sensor:
       - name: "Buirdr Weather Condition Text"
         unique_id: buirdr_weather_condition_text
-        state: "{{ state_attr('weather.buienradar', 'friendly_name') }}"
+        state: "{{ states('weather.buienradar') }}"
         icon: mdi:weather-partly-cloudy
