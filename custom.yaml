@@ -656,7 +656,7 @@ lvgl:
               - label:
                   id: hp_state_arrow
                   align: top_left
-                  x: 155
+                  x: 140
                   y: 0
                   text: $arrow_down_bold
                   text_font: roboto24
@@ -2285,6 +2285,15 @@ sensor:
             text:
               format: "%.0f °C"
               args: ["id(hp_buffer_temp_sensor).state"]
+        # The thermometer carries the reading: red above 55, orange down to 45,
+        # yellow down to 40, blue cooler. The 50-55 band the request left open is
+        # folded into orange, so the ladder has no gap in it.
+        - lambda: |-
+            float t = id(hp_buffer_temp_sensor).state;
+            uint32_t c = t > 55.0 ? 0xFF0000
+                         : (t > 45.0 ? 0xFFA500
+                          : (t >= 40.0 ? 0xFFFF00 : 0x66CCFF));
+            lv_obj_set_style_text_color(id(hp_buffer_icon), lv_color_hex(c), LV_STATE_DEFAULT);
 
   - platform: homeassistant
     id: hp_heat_cop_sensor
@@ -2296,6 +2305,15 @@ sensor:
             text:
               format: "%.1f"
               args: ["id(hp_heat_cop_sensor).state"]
+        # CoP, the same idea: grey at zero because nothing is being produced,
+        # red under 2.0, orange to 2.9, yellow to 3.5, green above that.
+        - lambda: |-
+            float cop = id(hp_heat_cop_sensor).state;
+            uint32_t c = cop <= 0.0 ? 0x888888
+                         : (cop < 2.0 ? 0xFF0000
+                          : (cop < 2.9 ? 0xFFA500
+                           : (cop < 3.5 ? 0xFFFF00 : 0x00FF00)));
+            lv_obj_set_style_text_color(id(hp_cop_icon), lv_color_hex(c), LV_STATE_DEFAULT);
   # Water Heater temperature sensor
   - platform: homeassistant
     id: water_heater_temp_sensor
